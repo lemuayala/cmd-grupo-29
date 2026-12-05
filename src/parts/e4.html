@@ -4,8 +4,373 @@
   <div class="in">
     <div class="num">04</div>
     <p class="tag r">Etapa 4 · Códigos de grupo y aritmética modular</p>
-    <h2 class="chars">Un QR que se cura solo.</h2>
-    <p class="lead r">Constancias escolares que se verifican con un código de grupo y un dígito verificador en ℤ₁₁.</p>
-    <div class="e1chips r"><span>Módulo 11</span><span>Matriz G</span><span>Subgrupo</span><span>Síndromes</span><span>Entrelazado</span><span>Laboratorio</span></div>
+    <h2 class="chars">Un QR que detecta y corrige errores.</h2>
+    <p class="lead r">Constancias escolares en papel: que el número <b>se lea bien</b> aunque el QR esté dañado, y que el sistema <b>avise</b> cuando no puede.</p>
+    <div class="e1chips r"><span>1–4 · El problema</span><span>5–7 · La decisión</span><span>8–13 · Por qué funciona</span><span>14–16 · Resultados y límites</span></div>
   </div>
 </section>
+
+<!-- ===== Bloque 1 · ¿Qué problema hay? ===== -->
+<section class="slide e4" id="contexto" data-title="E4 · 1 El caso">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">1 · El caso</p><h2 class="words">Boletines y títulos ya traen un QR.</h2></div>
+    <div class="grid3">
+      <article class="card r"><span class="k">Boletín digital</span><h3>Las notas, con un QR</h3><p>En Jujuy el boletín de calificaciones ya es digital y trae un QR para verificarlo.</p><p class="src"><a href="https://www.todojujuy.com/jujuy/boletin-calificaciones-digital-jujuy-que-es-y-como-funciona-n291343" target="_blank" rel="noopener">Todo Jujuy</a></p></article>
+      <article class="card r"><span class="k">Títulos</span><h3>Un QR contra un registro</h3><p>Los títulos secundarios se verifican con un QR contra el Registro Federal de Egresados (ReFE).</p><p class="src"><a href="https://www.iprofesional.com/tecnologia/420861-mi-argentina-lanza-la-verificacion-digital-de-titulos-con-codigo-qr-asi-funciona" target="_blank" rel="noopener">iProfesional</a></p></article>
+      <article class="card r"><span class="k">El papel</span><h3>Impreso, doblado, fotocopiado</h3><p>El certificado viaja en papel. El QR se raya o se mancha, y a veces el número se termina tipeando a mano.</p></article>
+    </div>
+    <p class="lead r" style="max-width:52ch">El número llega al sistema por <b>dos caminos con ruido</b>: la <b>cámara</b> que escanea el QR y la <b>persona</b> que lo transcribe. El QR real ya corrige con <b>Reed–Solomon</b>; el nuestro es un <b>modelo didáctico</b> que además protege el número tipeado.</p>
+  </div>
+</section>
+
+<section class="slide alt e4" id="canal1" data-title="E4 · 2 El canal con ruido">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">2 · El canal con ruido</p><h2 class="words">Un rayón invierte módulos vecinos.</h2>
+    <p class="lead r" style="max-width:60ch">Cada módulo del QR es un <b>bit</b>: negro es 1, blanco es 0. Un rayón invierte una fila completa y, sin bits de control, <b>no hay forma de saber cuáles cambiaron</b>.</p></div>
+    <div class="c1grid">
+      <div class="card r c1anim">
+        <span class="k">Del número al símbolo, y el rayón</span>
+        <svg id="c1Svg" viewBox="0 0 380 260" role="img" aria-label="Los dígitos del número se escriben en binario, una columna por dígito, y un rayón invierte una fila"></svg>
+        <p class="c1txt" id="c1Txt">Tocá «Ver la animación».</p>
+        <div class="row"><button class="btn small primary" id="c1Play">Ver la animación</button></div>
+      </div>
+      <div class="c1side">
+        <div class="card r stat"><span class="k">Con solo 1 % de módulos dañados, el número sale mal…</span>
+          <div class="c1vs"><div><span class="v bad"><span data-count="24.53">24,53</span> %</span><p>de las veces, si escribimos los 28 bits tal cual</p></div></div>
+          <p class="small">Con 5 % de daño: <b>76 %</b> de números equivocados. Y nadie se entera.</p></div>
+        <div class="note warn r"><b>El problema.</b> Un rayón <b>no avisa</b>: el lector arma otro número y lo da por bueno. Necesitamos bits de más que permitan <b>ver</b> el daño y, si se puede, <b>repararlo</b>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt e4" id="casos" data-title="E4 · 3 Elección del caso">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">3 · Elección del caso</p><h2 class="words">Elegimos la propuesta que usa toda la unidad.</h2>
+    <p class="lead r" style="max-width:64ch">Comparamos las cuatro propuestas con los seis criterios de la cátedra: si admite la estructura, si hay algo que decidir, si el tamaño es manejable, si hay datos, si se puede llevar a la práctica y si la situación es nueva. Al tocar cada tarjeta se ve el motivo.</p></div>
+    <div class="grid4" id="flips">
+      <button class="flip r" type="button"><div class="inner"><div class="face"><span class="k">Nadia · Enlace satelital</span><h3>Notas desde la Puna</h3><p>Un código (7,4) para corregir las calificaciones que las escuelas rurales envían por satélite.</p></div><div class="face back"><span class="k">Por qué no la elegimos</span><p>No hay datos de la tasa de error del enlace y el canal no se puede mostrar en clase.</p></div></div></button>
+      <button class="flip r" type="button"><div class="inner"><div class="face"><span class="k">Inés · Planillas de asistencia</span><h3>Paridad por filas y columnas</h3><p>Una fila y una columna de control para ubicar una marca mal transcripta.</p></div><div class="face back"><span class="k">Por qué no la elegimos</span><p>Clara y manejable, pero se queda en la paridad: no llega a G, H ni síndromes.</p></div></div></button>
+      <button class="flip r" type="button"><div class="inner"><div class="face"><span class="k">René · Préstamos de equipos</span><h3>Inventario de equipos</h3><p>Dígito verificador en ℤ<sub>11</sub> para los equipos que se prestan en la escuela.</p></div><div class="face back"><span class="k">Por qué no la elegimos</span><p>Bien justificada, pero el ámbito es el de la Etapa 3 y la parte binaria no era práctica.</p></div></div></button>
+      <button class="flip r" type="button"><div class="inner"><div class="face"><span class="k">Lemuel · Constancias con QR</span><h3>Constancias con QR</h3><p>Código (7,4), síndromes y verificador en ℤ<sub>11</sub>.</p></div><div class="face back"><span class="k">Por qué la elegimos</span><p>Caso real, se resuelve a mano, se muestra en vivo y usa toda la unidad.</p></div></div></button>
+    </div>
+    <div class="r"><button class="btn primary" id="chooseBtn">Mostrar el elegido</button></div>
+  </div>
+</section>
+
+<section class="slide inv e4 dense" id="formulacion" data-title="E4 · 4 Formulación del problema">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">4 · Formulación del problema</p><h2 class="words">Un número, tres requisitos.</h2></div>
+    <div class="fgrid">
+      <div class="card r"><span class="k">El dato</span><div class="casenum" id="caseNum">482915-8</div>
+        <p>Seis dígitos más un verificador. Cada dígito se escribe con <b>4 bits</b> (<span class="m"><i>x</i> ∈ ℤ<sub>2</sub><sup>4</sup></span>) y va impreso en un símbolo parecido a un QR.</p>
+        <p class="small">Llega por la <b>cámara</b>, que puede leer un rayón, o por una <b>persona</b>, que puede tipear mal.</p></div>
+      <div class="qs">
+        <div class="card r"><span class="big grad">R1</span><p><b>Un rayón</b> invierte varios bits vecinos. <b>¿Cómo recuperar el número sin volver a escanear?</b></p></div>
+        <div class="card r"><span class="big grad">R2</span><p>Alguien <b>transcribe</b> mal un dígito o <b>invierte dos</b>. <b>¿Cómo detectarlo?</b></p></div>
+        <div class="card r"><span class="big grad">R3</span><p>El daño <b>supera lo que se puede corregir</b>. <b>¿Cómo evitar aceptar un número incorrecto?</b></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bloque 2 · ¿Qué opciones había y qué decidimos? ===== -->
+<section class="slide e4" id="capacidad" data-title="E4 · 5 Peso, distancia y capacidad">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">5 · Peso, distancia y capacidad</p><h2 class="words">Con d = 3 se corrige 1 error o se detectan 2.</h2></div>
+    <div class="grid3">
+      <div class="card proof r"><span class="k">Peso w(x)</span><p>Cuántos <b>unos</b> tiene la palabra. <span class="m"><i>w</i>(101101) = 4</span>, <span class="m"><i>w</i>(000000) = 0</span>.</p></div>
+      <div class="card proof r"><span class="k">Distancia d(x, y)</span><p>En cuántas <b>posiciones son distintas</b>. Como ⊕ da 1 justo donde difieren: <span class="m"><i>d</i>(<i>x</i>, <i>y</i>) = <i>w</i>(<i>x</i> ⊕ <i>y</i>)</span>.</p></div>
+      <div class="card proof r"><span class="k">Patrón de error e</span><p>Si se envió <span class="m"><i>c</i></span> y llegó <span class="m"><i>w</i></span>, <span class="m"><i>e</i> = <i>c</i> ⊕ <i>w</i></span> marca con 1 los <b>bits dañados</b>, y <span class="m"><i>w</i>(<i>e</i>)</span> dice cuántos.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card proof r">
+        <span class="k">Teorema de capacidad</span>
+        <p>Si un código tiene distancia mínima <span class="m"><i>d</i></span>, <b>detecta</b> hasta <span class="m"><i>d</i> − 1</span> errores <b>o corrige</b> hasta <span class="m">⌊(<i>d</i> − 1)/2⌋</span>.</p>
+        <p class="eq"><i>d</i> = 3 &nbsp;⟹&nbsp; detecta 2 <b>o</b> corrige 1</p><p>Se usa para <b>una cosa o para la otra</b>, no para las dos a la vez.</p>
+        <p style="color:var(--muted)">Las bolas de radio <span class="m"><i>t</i> = ⌊(<i>d</i>−1)/2⌋</span> alrededor de cada palabra válida son disjuntas: si dos se cortaran, por la desigualdad triangular habría dos palabras a distancia ≤ 2<i>t</i> &lt; <i>d</i>. Con ≤ <i>t</i> errores, lo recibido cae en la bola de la original.</p>
+      </div>
+      <div class="card dist r">
+        <span class="k">Repetición 000 / 111 (d = 3)</span>
+        <svg id="distSvg" viewBox="0 0 760 150" role="img" aria-label="Camino entre dos palabras válidas a distancia 3"></svg>
+        <div class="seg" role="group" aria-label="Errores"><button data-dist="0">Sin errores</button><button data-dist="1" aria-pressed="true">1 error</button><button data-dist="2">2 errores</button></div>
+        <p class="status" id="distTxt"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt e4" id="soluciones" data-title="E4 · 6 Códigos posibles">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">6 · Códigos posibles</p><h2 class="words">Redundancia con estructura.</h2>
+    <p class="lead r" style="max-width:60ch">Un código <span class="m">(<i>n</i>, <i>k</i>)</span> lleva <span class="m"><i>k</i></span> bits de información en <span class="m"><i>n</i></span>. Lo que puede hacer lo decide su <b>distancia mínima</b> <span class="m"><i>d</i><sub>min</sub></span>. Elegimos el que corrige con <b>menos bits de más</b>.</p></div>
+    <div class="tcard r"><table>
+      <thead><tr><th>Código</th><th>(n, k)</th><th>Tasa</th><th>d<sub>min</sub></th><th>Detecta</th><th>Corrige</th></tr></thead>
+      <tbody>
+        <tr><td>Sin código</td><td class="mono">(4, 4)</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td></tr>
+        <tr><td>Bit de paridad</td><td class="mono">(5, 4)</td><td class="mono">0,80</td><td class="mono">2</td><td class="mono">1</td><td class="mono">0</td></tr>
+        <tr><td>Repetición triple</td><td class="mono">(3, 1)</td><td class="mono">0,33</td><td class="mono">3</td><td class="mono">2</td><td class="mono">1</td></tr>
+        <tr class="hl"><td><b>Hamming (7,4)</b></td><td class="mono">(7, 4)</td><td class="mono">0,57</td><td class="mono">3</td><td class="mono">2</td><td class="mono">1</td></tr>
+        <tr><td>Verificador mod 11</td><td class="mono">(7, 6) en ℤ<sub>11</sub></td><td class="mono">0,86</td><td class="mono">2</td><td>1 sustitución y toda transposición</td><td class="mono">0</td></tr>
+      </tbody></table></div>
+    <div class="note ok r"><b>Para R1:</b> con 1 % de módulos dañados, sin código el número sale mal el <b class="bad">24,5 %</b> de las veces; con Hamming (7,4), el <b class="ok">1,4 %</b>. Hamming corrige con <b>menos bits de más</b> que la repetición, pero <b>no detecta y corrige a la vez</b>: para el tipeo sumamos ℤ<sub>11</sub>.</div>
+  </div>
+</section>
+
+<section class="slide inv e4 dense" id="decision" data-title="E4 · 7 Decisión: tres capas">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">7 · Decisión: tres capas en serie</p>
+    <h2 class="words">Un número, tres capas.</h2>
+    <p class="lead r" style="max-width:70ch">Ninguna herramienta resuelve sola los tres requisitos: un único número lleva <b>tres capas en serie</b>. Al leer: escanear → <b>corregir</b> (capas 1 y 2) → <b>verificar</b> (capa 3) → <b class="ok">aceptar</b> o <b class="bad">rechazar</b>.</p></div>
+    <div class="path">
+      <div class="card r">
+        <p class="pq"><span class="big grad">R1</span><span class="k">El rayón</span>Daña varios bits vecinos y no se puede volver a imprimir.</p>
+        <p class="pa">↓</p>
+        <p class="pd"><span class="k">Capas 1 y 2</span><b>Hamming (7,4)</b> corrige 1 bit por palabra, y el <b>entrelazado</b> por columnas hace que el rayón toque solo 1 bit de cada una.</p>
+        <button class="btn small" data-go="matG">Ver 8 · Matriz G →</button></div>
+      <div class="card r">
+        <p class="pq"><span class="big grad">R2</span><span class="k">El tipeo</span>Un dígito mal o dos vecinos invertidos.</p>
+        <p class="pa">↓</p>
+        <p class="pd"><span class="k">Capa 3</span>Un <b>dígito verificador en ℤ<sub>11</sub></b>, pesos 7…1. Elegimos 11 porque es <b>primo</b>: esos errores se detectan siempre.</p>
+        <button class="btn small" data-go="mod11b">Ver 13 · ℤ<sub>11</sub> →</button></div>
+      <div class="card r">
+        <p class="pq"><span class="big grad">R3</span><span class="k">Demasiado daño</span>Con dos errores en una palabra, Hamming <b>corrige mal sin avisar</b>.</p>
+        <p class="pa">↓</p>
+        <p class="pd"><span class="k">Ante la duda, rechazar</span>Después de corregir, se <b>verifica en ℤ<sub>11</sub></b>. Si no da 0, se pide otro escaneo en lugar de adivinar.</p>
+        <button class="btn small" data-go="limites">Ver 15 · Límites →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bloque 3 · ¿Por qué funciona? Capa 1 Hamming, capa 2 entrelazado, capa 3 ℤ11 ===== -->
+<section class="slide alt e4" id="matG" data-title="E4 · 8 Función de codificación">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">8 · Función de codificación y matriz G · capa 1</p><h2 class="words">E(x) = x · G, con G = [ I₄ | A ].</h2>
+    <p class="lead r" style="max-width:66ch"><b>Definición.</b> Cada dígito necesita <b>4 bits</b>: 2<sup>3</sup> = 8 no alcanza para 10 valores y 2<sup>4</sup> = 16 sí. La función de codificación <span class="m"><i>E</i> : ℤ<sub>2</sub><sup>4</sup> → ℤ<sub>2</sub><sup>7</sup></span> es inyectiva. Espacio <span class="m">(ℤ<sub>2</sub><sup>7</sup>, ⊕)</span>, con ⊕ la suma módulo 2 bit a bit: <span class="m">1 ⊕ 1 = 0</span>. Codificar es <span class="m"><i>c</i> = <i>x</i> · <i>G</i></span>: <b>sumar las filas de G donde el dato tiene un 1</b>. La identidad <b>copia el dato</b>; <span class="m"><i>A</i></span> arma los <b>3 bits de control</b>.</p></div>
+    <div class="grid2" style="align-items:center">
+      <div class="card r" style="justify-items:center"><div class="mx"><span><i>G</i> =</span><div class="bm" id="gMat"></div></div><p class="small">Azul: identidad (el dato se copia). Verde: <span class="m"><i>A</i></span> (los 3 bits de control).</p></div>
+      <div class="card r"><span class="k">Con nuestro número: el dígito 8</span><div class="pick" id="pick" role="group" aria-label="Dígito a codificar"></div><div class="xor" id="xorBox"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt e4 dense" id="subgrupo" data-title="E4 · 9 Matriz H y código de grupo">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">9 · Matriz H y código de grupo · capa 1</p><h2 class="words">El código es el núcleo de un homomorfismo.</h2>
+    <p class="lead r" style="max-width:70ch">Las 16 palabras código: <b class="cI">4 bits de dato</b> más <b class="cA">3 bits de control</b>. Al tocar una palabra se ve de qué filas de <span class="m"><i>G</i></span> sale; al tocar otra, se suman y el resultado también es válido.</p></div>
+    <div class="cw cw8 r" id="cwList"></div>
+    <div class="hsub">
+      <div class="card r hcard"><div class="mx"><span><i>H</i> =</span><div class="bm" id="hMat"></div><div class="rl" id="hLbl"></div></div></div>
+      <div class="card proof r"><span class="k">¿Por qué es un grupo?</span><ul class="plist">
+        <li><b>Válida</b> = síndrome <span class="m"><i>w</i> · <i>H</i> = 000</span>. Como <span class="m"><i>G</i> · <i>H</i> = <i>A</i> ⊕ <i>A</i> = 0</span>, <b>toda palabra generada pasa el control</b>.</li>
+        <li><span class="m"><i>f</i>(<i>w</i>) = <i>w</i> · <i>H</i></span> es un <b>homomorfismo</b> de ℤ<sub>2</sub><sup>7</sup> en ℤ<sub>2</sub><sup>3</sup>, y C = ker <i>f</i>. El núcleo es un <b>subgrupo</b>: la suma de dos válidas es válida.</li>
+        <li>Las 7 filas de H son <b>no nulas y distintas</b>, así que <span class="m"><i>d</i><sub>min</sub> = 3</span> (pesos 0, 3, 4, 7): <b>corrige 1</b> o detecta 2.</li>
+        <li>Es el <b>bit de paridad</b> de la clase, con tres controles en vez de uno.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide inv e4 dense" id="lagrange" data-title="E4 · 10 Clases laterales y Lagrange">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">10 · Clases laterales y Lagrange · capa 1</p><h2 class="words">128 palabras, 8 clases.</h2></div>
+    <div class="lggrid">
+      <ol class="lgsteps r">
+        <li>Al leer puede llegar cualquiera de las <b>2<sup>7</sup> = 128</b> palabras de 7 bits.</li>
+        <li>Las válidas son <b>16</b>: el subgrupo <b>C</b> (fila verde).</li>
+        <li>Si a <b>todo C</b> le sumo el mismo error <span class="m"><i>e</i></span>, obtengo otra fila de 16: la <b>clase lateral</b> <span class="m"><i>e</i> ⊕ C</span>.</li>
+        <li>Las filas <b>no se pisan</b> y cubren todo: <b>128 / 16 = 8 clases</b>. Eso es Lagrange.</li>
+        <li>Una clase es <b>“sin error”</b>; las otras 7 son <b>“se dañó el bit k”</b>. Su síndrome es la <b>fila k de H</b>: dice qué bit dar vuelta.</li>
+      </ol>
+      <div class="r"><div class="lg" id="lgGrid" role="group" aria-label="Las 8 clases laterales"></div><p class="lgtxt" id="lgTxt"></p></div>
+    </div>
+    <div class="note warn r"><b>Conclusión: código perfecto.</b> La <b>cota de Hamming</b> <span class="m">2<sup><i>r</i></sup> ≥ <i>m</i> + <i>r</i> + 1</span> pide <span class="m"><i>r</i> = 3</span>: 8 síndromes para “sin error” y 7 bits. Lagrange da 8 clases (<span class="m">16 · 8 = 128</span>). No sobra ningún síndrome: con 2 errores corrige hacia otra palabra, la <b>decodificación errónea silenciosa</b>, que detecta ℤ<sub>11</sub>.</div>
+  </div>
+</section>
+
+<section class="slide alt e4 dense" id="sindrome2" data-title="E4 · 11 Síndrome y decodificación">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">11 · Síndrome y decodificación · capa 1</p><h2 class="words">El síndrome indica el bit a corregir.</h2></div>
+    <div class="syngrid">
+      <div class="card r">
+        <ol class="steps4">
+          <li>Se elige el <b>dígito</b> que viaja: se codifica en 7 bits.</li>
+          <li>Se <b>daña un bit</b> (borde rojo): es el rayón.</li>
+          <li><b>Definición:</b> el síndrome es <b>s = w · H</b>, la suma de las filas de H donde w tiene un 1. Como <span class="m"><i>w</i> = <i>c</i> ⊕ <i>e</i></span>, <b>s = e · H</b>: depende solo del error.</li>
+          <li>Si <b>s ≠ 000</b>, s es <b>la fila de H del bit dañado</b> y ese bit se invierte. Con 2 bits dañados, apunta a un tercero.</li>
+        </ol>
+        <div class="row"><span class="status">Dígito enviado</span><div class="pick" id="pick2" role="group" aria-label="Dígito enviado"></div></div>
+        <div class="flipbits" id="flipBits"></div>
+        <div class="calc" id="synTxt"></div>
+      </div>
+      <div class="card r" style="justify-items:center"><div class="mx"><span><i>H</i> =</span><div class="bm" id="hMat2"></div><div class="rl" id="hLbl2"></div></div>
+        <p class="small">Contorno azul: filas que se suman. Verde: la fila igual al síndrome, o sea el bit a corregir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide e4 dense" id="entrelazado" data-title="E4 · 12 Entrelazado">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">12 · Entrelazado · capa 2</p><h2 class="words">Cada palabra en una columna.</h2></div>
+    <div class="ilv ilv3 r">
+      <div><span class="k">1 · El problema</span>Un rayón es una <b>ráfaga</b>: daña bits <b>vecinos</b>, en la misma fila. Si cada dígito ocupa una fila, pierde <b class="bad">sus 7 bits</b>, y Hamming solo corrige <b>1</b>.</div>
+      <div><span class="k">2 · Definición</span><b>Entrelazar</b> es escribir cada palabra <b>en vertical</b>, en su propia columna. No agrega bits: solo cambia <b>el orden</b> en que se escriben.</div>
+      <div><span class="k">3 · El resultado</span>Un rayón horizontal deja <b class="ok">1 error por palabra</b>, y cada una lo corrige con su síndrome. Un rayón vertical caería sobre una sola palabra: lo detecta ℤ<sub>11</sub>.</div>
+    </div>
+    <div class="mini">
+      <div class="qrwrap r"><svg id="miniSvg" aria-label="Símbolo con la zona de datos coloreada por palabra"></svg></div>
+      <div style="display:grid;gap:12px;min-width:0;flex:1" class="r">
+        <div class="seg" role="group" aria-label="Orden"><button id="segCol" aria-pressed="true">Por columnas (entrelazado)</button><button id="segRow" aria-pressed="false">Por filas (sin entrelazar)</button></div>
+        <div class="row"><button class="btn small primary" id="miniScratch">Pasar un rayón</button><button class="btn small" id="miniClear">Limpiar</button></div>
+        <p id="miniTxt" style="font-size:1.05rem"></p>
+        <div class="wchips" id="miniWords"></div>
+        <p class="small">Símbolo didáctico de 21 × 21 con patrones de posición y sincronismo como los de un QR. Los QR reales usan Reed–Solomon sobre GF(256), con niveles que recuperan ~7 %, 15 %, 25 % o 30 % (ISO/IEC 18004). El principio es el mismo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt e4 dense" id="mod11b" data-title="E4 · 13 Dígito verificador en ℤ11">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">13 · Dígito verificador en ℤ<sub>11</sub> · capa 3</p><h2 class="words">Detecta toda sustitución y toda transposición.</h2></div>
+    <div class="grid2 v11">
+      <div class="card proof r">
+        <span class="k">Definición</span>
+        <p class="eq">Σ <i>w<sub>i</sub></i>·<i>d<sub>i</sub></i> = 7<i>d</i><sub>1</sub> + 6<i>d</i><sub>2</sub> + … + 1<i>d</i><sub>7</sub> ≡ 0 (mod 11)</p>
+        <p class="small">Suma ponderada con pesos de 7 a 1. Si el verificador diera 10, <b>ese número no se emite</b> (≈ 9 %); el <b>CUIL</b> resuelve el mismo caso cambiando el prefijo.</p>
+        <span class="k">Con nuestro número</span>
+        <p class="calc">7·4 + 6·8 + 5·2 + 4·9 + 3·1 + 2·5 = 135 ≡ 3 (mod 11) → <b>d<sub>7</sub> = 8</b> → <b>482915-8</b></p>
+        <span class="k">¿Por qué detecta?</span>
+        <p><b>Sustitución:</b> la suma cambia en <span class="m"><i>w<sub>k</sub></i>(<i>d<sub>k</sub></i>′ − <i>d<sub>k</sub></i>)</span>. <b>Transposición:</b> en <span class="m">(<i>w<sub>i</sub></i> − <i>w<sub>j</sub></i>)(<i>d<sub>j</sub></i> − <i>d<sub>i</sub></i>)</span>. Es un producto de no nulos y, como 11 es <b>primo</b>, nunca es ≡ 0: <b>no hay divisores de cero</b>. En ℤ<sub>10</sub> sí: <span class="m">2 · 5 ≡ 0</span>.</p>
+      </div>
+      <div class="card r">
+        <span class="k">En vivo</span>
+        <div class="numin"><label for="numIn" class="status">Número de 6 dígitos</label><input id="numIn" inputmode="numeric" maxlength="6" value="482915"><button class="btn small primary" id="calcBtn">Calcular</button></div>
+        <p class="hint"><b>▲ ▼</b> cambia un dígito; <b>⇄</b> invierte dos vecinos. La cuenta se rehace sola.</p>
+        <div class="digits" id="digitsRow"></div>
+        <div class="row"><div class="verdict" id="numVerdict"></div><button class="btn small" id="resetNum">Volver al original</button></div>
+        <p class="calc" id="calcTxt"></p>
+        <p class="status" id="numMsg"></p>
+        <p class="small"><b>Conclusión.</b> Detecta el tipeo (R2) y, después de Hamming, es el <b>control final</b> (R3): si Hamming corrigió mal, la suma casi nunca da 0 y se rechaza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bloque 4 · ¿Funciona y dónde falla? ===== -->
+<section class="slide alt e4" id="laboratorio" data-title="E4 · 14 Laboratorio">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">14 · Laboratorio</p><h2 class="words">Las tres capas juntas.</h2><p class="small r">Se raya la zona de datos con el dedo, el mouse o los botones, y después se escanea arrastrando el celular o con <b>Escanear</b>.</p></div>
+    <div class="lab">
+      <div style="display:grid;gap:14px;min-width:0">
+        <div class="doc r" id="doc">
+          <div class="doc-frame">
+            <div class="doc-wm">MODELO DIDÁCTICO</div>
+            <div class="doc-head">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#2D4B6E" stroke-width="1.4"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#2D4B6E" stroke-width=".6"/><path d="M12 30 L24 33 L36 30 L36 17 L24 20 L12 17 Z M24 20 L24 33" fill="none" stroke="#2D4B6E" stroke-width="1.3" stroke-linejoin="round"/><path d="M24 9 l1.4 3 3.2.3-2.4 2.1.7 3.1L24 15.9l-2.9 1.6.7-3.1-2.4-2.1 3.2-.3z" fill="#2D4B6E"/></svg>
+              <div><div class="inst">Escuela Secundaria Rural N.º 0 «De Ejemplo»</div><div class="inst-s">Institución ficticia · Puna jujeña · CUE 000000-00</div></div>
+              <div class="doc-flag">Modelo didáctico<br>sin valor oficial</div>
+            </div>
+            <h3 class="doc-title">Constancia de alumno regular</h3>
+            <p class="doc-body">Se deja constancia de que <span class="fill">ESTUDIANTE DE EJEMPLO</span>, D.N.I. N.º <span class="fill">00.000.000</span>, es alumno/a regular de <span class="fill">3.er año, 1.ª división</span>, Ciclo Básico, durante el ciclo lectivo <span class="fill">2026</span>. A pedido de la persona interesada y para ser presentada ante quien corresponda, se extiende la presente en la localidad de <span class="fill">Ejemplo</span>, a los <span class="fill">21</span> días del mes de <span class="fill">noviembre</span> de <span class="fill">2026</span>.</p>
+            <div class="doc-foot">
+              <div class="sigs">
+                <div class="sig"><svg viewBox="0 0 120 38"><path d="M6 28 C14 8 22 34 30 18 S42 6 46 24 S58 34 64 16 C70 4 78 30 86 22 S104 12 114 18" fill="none" stroke="#1E2A6E" stroke-width="1.5" stroke-linecap="round"/></svg><i></i>Secretaría</div>
+                <div class="sig"><svg viewBox="0 0 120 38"><path d="M8 24 C18 4 26 30 34 22 C40 16 44 30 52 26 C64 20 60 6 72 10 S84 32 94 24 S108 14 116 20 M30 30 L90 28" fill="none" stroke="#1E2A6E" stroke-width="1.5" stroke-linecap="round"/></svg><i></i>Dirección</div>
+                <svg class="stampx" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="stc" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs><g fill="none" stroke="#4B3A86"><circle cx="50" cy="50" r="46" stroke-width="2.2"/><circle cx="50" cy="50" r="27" stroke-width="1.2"/></g><text font-family="Arial,sans-serif" font-size="8.6" font-weight="700" fill="#4B3A86" letter-spacing="1.2"><textPath href="#stc">ESCUELA DE EJEMPLO • DATOS FICTICIOS •</textPath></text><text x="50" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#4B3A86">MODELO</text><text x="50" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#4B3A86">2026</text></svg>
+              </div>
+              <div class="qrside">
+                <div class="qrbox" id="qrbox"><svg id="labSvg" aria-label="Código de la constancia"></svg></div>
+                <div class="qrcap">Verificá esta constancia<span class="serial" id="paperNum">N.º 482915-8</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card tools r">
+          <div class="toolrow"><select id="method" aria-label="Método de codificación">
+              <option value="hcol">Hamming (7,4) por columnas + verificador (propuesta)</option>
+              <option value="hrow">Hamming (7,4) por filas + verificador</option>
+              <option value="par">Paridad por columna + verificador</option>
+              <option value="ver">Solo dígito verificador</option>
+              <option value="none">Sin código</option>
+            </select>
+            <select id="speed" aria-label="Velocidad"><option value="cine">Continua</option><option value="clase">Paso a paso</option><option value="rapida">Rápida</option></select></div>
+          <div class="toolrow">
+            <select id="rowSel" aria-label="Fila de datos"></select>
+            <button class="btn small" id="scratch1">Rayón</button>
+            <button class="btn small" id="scratch2">Doble rayón</button>
+            <button class="btn small" id="stain">Mancha</button>
+            <button class="btn small" id="randomDmg">Aleatorio</button>
+            <button class="btn small" id="resetDmg">Restaurar</button>
+          </div>
+          <div class="toolrow"><label class="switch"><input type="checkbox" id="zoneChk" checked> Marcar zona de datos</label><span class="status" id="dmgTxt"></span></div>
+        </div>
+      </div>
+      <div class="dock r">
+        <div class="phone" id="phone" tabindex="0" role="button" aria-label="Celular con la cámara abierta: arrastralo sobre el código o presioná Enter para escanear">
+          <div class="ph-screen" id="phScreen">
+            <div class="desk"></div><div class="feed" id="feed"></div><div class="vign"></div>
+            <svg class="ovl" id="ovl"></svg>
+            <div class="cam-top"><span>Escáner de códigos</span></div>
+            <div class="brk"><i></i><i></i><i></i><i></i></div>
+            <div class="idle" id="idle"><span>Apuntá al código</span></div>
+            <div class="toast" id="toast"><i></i><span id="toastTxt">Código detectado</span></div>
+            <div class="cam-bot"><div class="modes"><span>FOTO</span><b>ESCÁNER</b><span>VIDEO</span></div><div class="shutter"></div></div>
+          </div>
+          <div class="island"></div>
+        </div>
+        <button class="btn primary" id="scanBtn">Escanear</button>
+        <p class="hint">Arrastrá el celular hasta que el código entre en el recuadro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide e4 dense" id="limites" data-title="E4 · 15 Resultados y limitaciones">
+  <div class="in">
+    <div class="head"><p class="eyebrow r">15 · Resultados y limitaciones</p><h2 class="words">Qué corrige y dónde falla.</h2>
+    <p class="lead r" style="max-width:70ch">Un módulo, dos, un rayón, una mancha o dos rayones. Lo peor no es rechazar: es el <b>error silencioso</b>, aceptar un número equivocado.</p></div>
+    <div class="limgrid">
+      <div class="card r">
+      <div class="row"><button class="btn primary" id="burstBtn">Simular 100 escaneos</button><div class="legend"><span><i style="background:var(--ok)"></i>Correcto</span><span><i style="background:var(--warn)"></i>Pide reescanear</span><span><i style="background:var(--err)"></i>Error silencioso</span></div></div>
+      <div class="bars" id="bars"></div>
+    </div>
+      <div class="limcards">
+      <article class="card r"><span class="k">Dos filas rayadas</span><h3>Error de peso 2 en cada palabra</h3><p>El síndrome coincide con otra fila de H: el código perfecto "corrige" un bit sano. Es una <b>decodificación errónea silenciosa</b>, y la capa ℤ<sub>11</sub> la <b>detecta</b>.</p><p class="calc" id="lim1"></p><div><button class="btn small" data-limit="two">Probar en el laboratorio</button></div></article>
+      <article class="card r"><span class="k">Mancha 2 × 2</span><h3>Dos errores en dos palabras</h3><p>Puede aparecer un valor mayor que 9, que no es un dígito: <b>se rechaza por formato</b>.</p><p class="calc" id="lim2"></p><div><button class="btn small" data-limit="stain">Probar en el laboratorio</button></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide inv e4" id="cierre" data-title="E4 · 16 Conclusión">
+  <div class="in center">
+    <p class="eyebrow r">16 · Conclusión de la Etapa 4</p>
+    <h2 class="words">Corrige lo que puede, rechaza lo que no.</h2>
+    <div class="grid3" style="text-align:left;width:100%">
+      <div class="card r"><h3>Detectar ≠ corregir</h3><p>Detectar pide <span class="m"><i>d</i><sub>min</sub> = 2</span>; corregir uno, <span class="m"><i>d</i><sub>min</sub> ≥ 3</span>. Lagrange <b>cuenta</b> las 8 clases; el síndrome <b>dice dónde</b> está el error.</p></div>
+      <div class="card r"><h3>El orden es parte del código</h3><p>Los mismos 49 bits, <b>por columnas</b>, convierten una ráfaga en errores corregibles.</p></div>
+      <div class="card r"><h3>Codificar ≠ cifrar · íntegro ≠ auténtico</h3><p>Codificar cuida de los <b>accidentes</b>: un rayón, un dedo. No esconde nada (eso es cifrar) ni prueba quién lo emitió: contra un <b>falsificador</b> hace falta un registro (ReFE) o una firma.</p><div><button class="btn small" data-limit="fake">Fabricar uno falso y escanearlo</button></div></div>
+    </div>
+    <p class="lead r" style="max-width:56ch">Un número, tres capas en serie: <b>Hamming corrige</b> un bit por palabra, el <b>entrelazado</b> deja un solo error por palabra y <b>ℤ<sub>11</sub> verifica</b> el resultado. Lo que no puede garantizar, lo <b>rechaza</b>.</p>
+    <div class="names r"><span>Lemuel Ayala</span><span>Nadia Lorena Burgos</span><span>Inés Beatriz Coraite</span><span>René Iván Mamani</span></div>
+    <div class="sources r">
+      <b style="color:var(--text)">Fuentes</b>
+      <span>Apuntes de la cátedra Complementos de Matemática Discreta, Unidad IV, FI-UNJu, 2026.</span>
+      <span>J. Verhoeff, <i>Error Detecting Decimal Codes</i>, Mathematical Centre Tracts 29, Amsterdam, 1969.</span>
+      <span>ISO/IEC 18004: simbología QR Code (niveles L, M, Q, H).</span>
+      <span><a href="https://www.todojujuy.com/jujuy/boletin-calificaciones-digital-jujuy-que-es-y-como-funciona-n291343" target="_blank" rel="noopener">Todo Jujuy: Boletín de Calificaciones Digital</a> · <a href="https://www.iprofesional.com/tecnologia/420861-mi-argentina-lanza-la-verificacion-digital-de-titulos-con-codigo-qr-asi-funciona" target="_blank" rel="noopener">iProfesional: títulos con QR</a> · <a href="https://www.todojujuy.com/ministerio-educacion-como-autentificar-el-titulo-n231816" target="_blank" rel="noopener">Todo Jujuy: autenticar el título</a></span>
+      <span>La constancia, la institución, las firmas y el sello del laboratorio son ficticios y no tienen valor oficial.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Hoja de demostración que abre el laboratorio -->
+<div class="theater" id="theater" hidden role="dialog" aria-modal="true" aria-labelledby="thTitle">
+  <div class="th-head">
+    <div style="min-width:0;flex:1"><div class="th-step" id="thStep">Paso 1</div><div class="th-title" id="thTitle">Lectura</div><p class="th-text" id="thText"></p></div>
+    <div class="th-controls"><button class="btn primary" id="thNext" hidden>Siguiente</button><button class="btn" id="thSkip">Saltar al resultado</button><button class="btn" id="thClose">Cerrar</button></div>
+  </div>
+  <div class="stage"><div class="stage-inner" id="stage"></div></div>
+  <div class="th-foot" id="thFoot"></div>
+</div>
