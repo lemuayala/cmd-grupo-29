@@ -1,39 +1,4 @@
-
-/* ===== Presentación general: portada, separadores de etapa y Etapa 2 ===== */
-:root{--k1:#007AFF;--k2:#28A745;--k3:#FF9500;--k4:#AF52DE;--faint:color-mix(in srgb,var(--muted) 60%,transparent)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--k1:#0A84FF;--k2:#30D158;--k3:#FF9F0A;--k4:#BF5AF2}}
-:root[data-theme="dark"],.inv{--k1:#0A84FF;--k2:#30D158;--k3:#FF9F0A;--k4:#BF5AF2}
-
-/* letras animadas */
-.chars .ltr{display:inline-block;will-change:transform}
-.chars .lwd{display:inline-block;white-space:nowrap}
-.chars .grad .ltr{background:linear-gradient(90deg,#2997FF 0%,#7A5CFF 45%,#C86DD7 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.chars .grad .lwd .ltr:nth-child(2){background-position:100% 0}
-
-/* portada general */
-.logo-card{background:#fff;border-radius:26px;padding:clamp(14px,2vw,22px) clamp(20px,3vw,34px);box-shadow:0 30px 80px -30px rgba(0,40,120,.35),0 0 0 .5px rgba(0,0,0,.06);display:inline-block}
-.logo-card img{display:block;width:clamp(220px,34vw,380px);height:auto}
-.mega{font-size:clamp(3.6rem,13vw,10rem);font-weight:800;letter-spacing:-.06em;line-height:.95}
-.stgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:980px}
-@media (max-width:760px){.stgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stg{text-align:left;border:none;font:inherit;color:inherit;cursor:pointer;background:var(--surface);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-radius:20px;padding:16px;display:grid;gap:4px;box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.stg:hover{transform:translateY(-4px) scale(1.02)}
-.stg .n{font-size:.8rem;font-weight:600;color:var(--accent)}
-.stg .t{font-weight:600;font-size:1.02rem;line-height:1.25;letter-spacing:-.02em}
-.stg .s{font-size:.82rem;color:var(--muted)}
-.stg .tm{font-size:.78rem;color:var(--muted);font-family:var(--f-mono);margin-top:4px}
-.stg.soon{opacity:.45;cursor:default}.stg.soon:hover{transform:none}
-
-/* separador de etapa (cine) */
-.divider .in{justify-items:center;text-align:center}
-.divider .num{font-size:clamp(9rem,30vw,22rem);font-weight:800;letter-spacing:-.07em;line-height:.8;
-  background:linear-gradient(180deg,#fff 10%,rgba(255,255,255,.08) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
-.divider .num.blue{background:linear-gradient(180deg,#2997FF 0%,rgba(41,151,255,.06) 95%);-webkit-background-clip:text;background-clip:text}
-.divider .tag{font-size:clamp(1rem,1.6vw,1.25rem);font-weight:600;color:var(--accent);letter-spacing:.02em}
-.divider h2{max-width:18ch}
-.divider .lead{margin-inline:auto;max-width:52ch}
-.divider .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 45% at 50% 40%,rgba(41,151,255,.22),transparent 70%)}
-
+/* ===== Etapa 2 · relación de equivalencia ===== */
 /* tarjetas de solicitud */
 .scards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 @media (max-width:860px){.scards{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -118,7 +83,7 @@
 .graph .ksub{font-size:11px;fill:var(--muted);font-family:var(--f-mono)}
 .mat{border-collapse:separate;border-spacing:3px;margin:0 auto;font-family:var(--f-mono);font-size:.8rem}
 .mat th{color:var(--muted);font-weight:600;padding:0 2px;font-size:.72rem}
-.mat td{width:26px;height:26px;text-align:center;border-radius:6px;background:var(--fill);color:var(--faint);transition:background .5s,color .5s,transform .2s}
+.mat td{width:26px;height:26px;text-align:center;border-radius:6px;background:var(--fill);color:var(--faint);transition:background .5s,color .5s}
 .mat td.one{color:#fff;font-weight:700}
 .mat td.hl{transform:scale(1.18);box-shadow:0 0 0 2px var(--text)}
 @media (max-width:420px){.mat td{width:21px;height:21px;font-size:.7rem}.mat{border-spacing:2px}}
@@ -128,21 +93,7 @@
 .klegend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 
 /* pares */
-.pairgrid{display:grid;gap:6px;justify-content:center}
-.pairgrid .h{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);display:grid;place-items:center;font-weight:600}
-.pairgrid .p{font-family:var(--f-mono);font-size:.78rem;border-radius:10px;padding:8px 6px;text-align:center;background:var(--fill);color:var(--faint);transition:background .35s,color .35s,transform .35s;min-width:74px}
-.pairgrid .p.lit{background:color-mix(in srgb,var(--kc) 22%,transparent);color:var(--text);transform:scale(1.03)}
-.pairgrid .p.diag.lit{box-shadow:inset 0 0 0 1.5px var(--kc)}
-@media (max-width:420px){.pairgrid .p{min-width:58px;font-size:.7rem;padding:7px 3px}}
 .counter{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;letter-spacing:-.05em;line-height:1}
-.kbars{display:grid;gap:8px}
-.kbar{display:grid;grid-template-columns:44px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:.9rem}
-.kbar .tr{height:14px;border-radius:7px;background:var(--fill);overflow:hidden}
-.kbar .fl{height:100%;width:0;border-radius:7px;transition:width 1.1s cubic-bezier(.16,1,.3,1)}
-.kbar b{font-family:var(--f-mono)}
-.kpick{display:flex;flex-wrap:wrap;gap:8px}
-.kpick button{border:none;font:inherit;font-weight:600;padding:.5em 1em;border-radius:999px;cursor:pointer;background:var(--fill);color:var(--text)}
-.kpick button.on{background:var(--kc);color:#fff}
 
 /* orden parcial */
 .ctable{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:1rem}
@@ -162,3 +113,139 @@
 .fin{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:620px}
 .fin .dot{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:var(--fill);transition:background .8s,color .8s}
 .zoomin{will-change:transform}
+
+/* E2 · conjuntos, producto cartesiano y función */
+#etapa2 h2{max-width:26ch;font-size:clamp(1.9rem,4vw,3.3rem)}
+#etapa2 .lead{max-width:64ch}
+.sets{display:flex;flex-wrap:wrap;gap:10px}
+.sets .eq{white-space:nowrap}
+.sets .lbl{font-family:var(--f-text,inherit);font-size:.8rem;color:var(--muted);margin-left:6px}
+.fvals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fv{--kc:var(--line);font-family:var(--f-math);font-size:1rem;padding:6px 10px;border-radius:10px;background:var(--fill);border:1.5px solid transparent;cursor:pointer;text-align:left;color:var(--text);box-shadow:inset 3px 0 0 var(--kc);transition:border-color .25s,opacity .25s}
+.fv.on{border-color:var(--kc)}
+.fvals.dim .fv:not(.on){opacity:.4}
+.e2 .note{font-size:.92rem;color:var(--muted);line-height:1.45}
+@media (max-width:480px){.fvals{grid-template-columns:minmax(0,1fr)}}
+
+/* E2 · reformulación: tarjetas de conjuntos, producto, relación, partición, grados y congruencia */
+.e2 .eqwrap{white-space:normal;line-height:1.55}
+.e2 .eq.big{font-size:clamp(1.2rem,2.2vw,1.6rem)}
+.setcards .card p{font-size:.95rem;color:var(--muted)}
+.pct{width:100%;border-collapse:separate;border-spacing:6px}
+.pct th{font-family:var(--f-math);font-weight:400;color:var(--muted);font-size:1.05rem}
+.pct td{--kc:var(--line);background:var(--fill);border-radius:12px;padding:10px 12px;text-align:center;box-shadow:inset 4px 0 0 var(--kc)}
+.pct td small{display:block;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-top:2px}
+.pct td.empty{opacity:.55;box-shadow:none;outline:1.5px dashed var(--line);outline-offset:-1.5px}
+.crit .op{font-family:var(--f-math)}
+.inrel{display:grid;gap:8px}
+.inrel>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px;border-radius:12px}
+.inrel .y{background:var(--ok-soft)}.inrel .n{background:var(--err-soft)}
+.inrel small{color:var(--muted);font-size:.85rem;text-align:right}
+.exrow{display:grid;gap:4px;padding:12px 14px;border-radius:14px}
+.exrow .m{font-size:1.35rem;font-weight:600}
+.exrow p{font-size:.95rem;color:var(--muted)}
+.exrow.ok{background:var(--ok-soft)}.exrow.ok .m{color:var(--ok)}
+.exrow.no{background:var(--err-soft)}.exrow.no .m{color:var(--err)}
+.vrd .big sub,.exrow sub{font-size:.65em}
+.prop .eq{white-space:normal;font-size:1rem;text-align:center;padding:10px 12px}
+.prop svg{max-height:120px}
+.refl{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.refl span{font-family:var(--f-math);font-size:.88rem;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--k1) 12%,transparent)}
+.kbox .kset{font-size:.95rem;text-align:center;opacity:0;transition:opacity .5s}
+.kbox.filled .kset{opacity:1}
+.kbox .kh b sub,.kbox .kset sub{font-size:.7em}
+.strip{display:flex;gap:8px;width:100%}
+.pseg{--kc:var(--accent);border-radius:16px;padding:10px 12px;background:color-mix(in srgb,var(--kc) 12%,transparent);box-shadow:inset 0 0 0 1.5px var(--kc);display:grid;gap:6px;min-width:0}
+.pseg b{color:var(--kc);font-family:var(--f-math);font-size:1.1rem}
+.pseg div{display:flex;flex-wrap:wrap;gap:5px}
+.pseg span{font-family:var(--f-math);font-size:.95rem;background:var(--solid);border-radius:8px;padding:2px 8px}
+@media (max-width:620px){.strip{flex-direction:column}}
+.glist{display:grid;gap:8px;padding-left:1.1em;font-size:.97rem}
+.glist li::marker{color:var(--accent)}
+.glist.nolist li::marker{content:"✗  ";color:var(--err)}
+.transbox{display:grid;gap:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .5s}
+.transbox.show{max-height:320px;opacity:1}
+.transbox p{font-size:.93rem;color:var(--muted)}
+.graph.focus .edge{opacity:.12}
+.graph.focus .edge.hot{opacity:1;stroke-width:3.4}
+.graph.focus .node{opacity:.35;transition:opacity .4s}
+.graph.focus .node.hot{opacity:1}
+.arcs{width:100%;border-collapse:collapse;font-size:.95rem}
+.arcs td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.arcs td.mono{text-align:right;font-weight:700}
+.arcs tr.tot td{border-bottom:none;font-weight:700}
+.degdefs .card{padding:14px 16px;gap:6px}
+.degdefs .eq{font-size:1rem;padding:8px 10px}
+.degdefs p{font-size:.9rem;color:var(--muted)}
+.ctable sup{font-size:.7em}
+.degt td:nth-child(2){font-family:var(--f-math);font-size:.92rem}
+.steps{display:grid;gap:4px;padding-left:6px;border-left:3px solid var(--accent)}
+.degdefs .card{padding:10px 14px}
+/* E2 · 3 · función */
+.fgrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.fvals.wide{gap:10px}
+.fvals.wide .fv{font-size:1.15rem;padding:10px 14px}
+.fside{display:grid;gap:18px;align-content:start}
+.fside .note{display:grid;gap:8px}
+.fside .note b{font-size:1.05rem}
+.fside .note .eq{white-space:normal;text-align:center}
+/* E2 · 10 · botones de propiedades */
+.propbtns{flex-wrap:wrap;gap:8px}
+.transbox .pv{display:grid;gap:8px}
+/* E2 · 11 · grados y cardinalidad */
+#e2-grados .degdefs .card{padding:8px 14px;gap:4px}
+#e2-grados .degdefs .eq{font-size:.95rem;padding:6px 10px}
+.g3c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+@media (max-width:1000px){.g3c{grid-template-columns:minmax(0,1fr)}}
+.g3c>.card{gap:9px;padding:16px}
+.degt td{padding:7px 6px}
+.degt td small{font-size:.7rem;color:var(--muted);font-weight:400;margin-left:3px}
+#e2-grados .note{padding:8px 12px;font-size:.84rem}
+.gsum{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent)}
+.gs{display:grid;gap:2px;background:var(--fill);border-radius:12px;padding:6px 10px}
+.gs b{font-size:.74rem;color:var(--muted)}
+.gs .m{font-size:.9rem}
+.gs strong{color:var(--accent);font-size:1.12em}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mc{display:grid;justify-items:center;text-align:center;background:var(--fill);border-radius:12px;padding:4px 6px 6px}
+.mc b{font-size:.84rem;color:var(--kc)}
+.mc small{font-size:.68rem;color:var(--muted);line-height:1.25}
+.mini{width:100%;max-height:78px}
+.mini text{font-family:var(--f-mono);font-size:8px;font-weight:700;fill:var(--text);text-anchor:middle;dominant-baseline:central}
+#e2-grados .g3c .eq{font-size:.95rem;padding:6px 10px;text-align:center}
+.g3c .sm{font-size:.82rem;color:var(--muted)}
+.concl11{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 16px;border-radius:16px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.concl11 p{font-size:.9rem;flex:1;min-width:280px}
+/* E2 · 12 · matriz */
+.mat th.rc{font-size:.62rem;line-height:1.15;max-width:64px;white-space:normal;padding-left:8px}
+.mat td.rc{background:none;color:var(--accent);font-weight:700;padding-left:8px}
+#rowSum{text-align:center;font-size:.95rem}
+.cases{display:flex;align-items:center;gap:8px;justify-content:center}
+.cases .brace{font-size:2.6em;font-weight:200;line-height:1}
+.cases .cs{display:grid;gap:2px;text-align:left}
+/* E2 · 13 · congruencia */
+.pill14{justify-self:start;padding:8px 16px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.chips14{display:flex;flex-wrap:wrap;gap:8px}
+.chips14 span{padding:8px 16px;border-radius:12px;background:var(--fill);font-weight:600}
+.apps{display:grid;gap:10px}
+.app{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;background:var(--fill);border-radius:14px;padding:10px 12px}
+.app .ai{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700}
+.app b{font-size:1.05rem}
+#e2-grados .in,#e2-matriz .in{gap:18px}
+#e2-grados .degdefs p{font-size:.8rem}
+#e2-grados .mini{max-height:64px}
+#e2-grados .concl11{padding:8px 14px}
+#e2-matriz .mat{border-spacing:2px}
+#e2-matriz .mat td{width:21px;height:21px;font-size:.72rem}
+#e2-matriz .matwrap{padding:2px}
+#e2-matriz .viz>.card{gap:8px}
+#e2-matriz #rowSum{padding:6px 10px;font-size:.88rem}
+#e2-matriz #matTxt{font-size:.8rem!important}
+#e2-matriz .note{padding:10px 14px;font-size:.88rem}
+#e2-matriz .glist{gap:5px;font-size:.92rem}
+.transbox .pv[hidden]{display:none}
+#e2-grafo .glist{gap:5px;font-size:.92rem}
+#e2-grafo .note{padding:10px 14px;font-size:.86rem}
+#e2-grafo .transbox .eq{padding:6px 10px}
+#e2-grafo .viz>.card{gap:10px!important}
+#e2-matriz .note{padding:8px 12px}
