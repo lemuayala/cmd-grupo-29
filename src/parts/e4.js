@@ -107,10 +107,10 @@ const fmt=c=>c.slice(0,4).join('')+' '+c.slice(4).join('');
 let sel=[];
 function rowsOf(x){const b=bits4(x);return b.map((v,i)=>v?i:-1).filter(i=>i>=0);}
 function show(){const sp=[...box.children];sp.forEach(s=>s.classList.remove('ca','cb','cs'));
-  if(!sel.length){txt.innerHTML='Tocá una palabra para ver de dónde sale.';return;}
+  if(!sel.length){txt.innerHTML='Al seleccionar una palabra se ve de dónde sale.';return;}
   const a=sel[0];sp[a].classList.add('ca');
   if(sel.length<2){const r=rowsOf(a);
-    txt.innerHTML=`Dato <b>${a}</b> = <span class="m">${bits4(a).join('')}</span> → ${r.length?`sumo ${r.length>1?'las filas':'la fila'} <b>${r.map(i=>i+1).join(', ')}</b> de G: <span class="m">${r.map(i=>fmt(G[i])).join(' ⊕ ')} = <b>${fmt(words[a])}</b></span>`:'no se suma ninguna fila: <span class="m"><b>0000 000</b></span>'}. Ahora tocá otra para sumarlas.`;return;}
+    txt.innerHTML=`Dato <b>${a}</b> = <span class="m">${bits4(a).join('')}</span> → ${r.length?`sumo ${r.length>1?'las filas':'la fila'} <b>${r.map(i=>i+1).join(', ')}</b> de G: <span class="m">${r.map(i=>fmt(G[i])).join(' ⊕ ')} = <b>${fmt(words[a])}</b></span>`:'no se suma ninguna fila: <span class="m"><b>0000 000</b></span>'}. Al seleccionar otra, se suman.`;return;}
   const b=sel[1];sp[b].classList.add('cb');const k=a^b;sp[k].classList.add('cs');
   txt.innerHTML=`<span class="m">${fmt(words[a])} ⊕ ${fmt(words[b])} = ${fmt(words[k])}</span> <b style="color:var(--ok)">∈ C</b>: es la palabra del dato ${k}. La suma de dos válidas <b>siempre</b> es válida: C es cerrado por ⊕.`;}
 box.addEventListener('click',e=>{const t=e.target.closest('#cwList > span');if(!t)return;const i=[...box.children].indexOf(t);sel=sel.length>=2?[i]:sel.includes(i)?sel:[...sel,i];show();});
@@ -172,7 +172,7 @@ function renderMod10(){if(!$('#mod10Txt'))return;
   const d=state.d7.slice(),k=5,orig=d[k],alt=orig>=5?orig-5:orig+5,d2=d.slice();d2[k]=alt;const s1=wsum(d),s2=wsum(d2);
   $('#mod10Txt').innerHTML=`Con tu número: el 6.º dígito de ${orig} a ${alt} (peso 2) cambia la suma en ${2*(alt-orig)}.<br>ℤ<sub>10</sub>: ${s1} ≡ ${s1%10} y ${s2} ≡ ${s2%10} → <b style="color:var(--err)">no se detecta</b>.<br>ℤ<sub>11</sub>: ${s1} ≡ ${s1%11} y ${s2} ≡ ${s2%11} → <b style="color:var(--ok)">se detecta</b>.`;
 }
-function setNumber(d6){const cd=checkDigit(d6);if(cd.v===10){$('#numMsg').innerHTML='<b style="color:var(--err)">Este número no se emite:</b> su verificador sería 10. Probá con otro.';return;}state.d7=d6.concat(cd.v);state.dmg.clear();
+function setNumber(d6){const cd=checkDigit(d6);if(cd.v===10){$('#numMsg').innerHTML='<b style="color:var(--err)">Este número no se emite:</b> su verificador sería 10. Se debe ingresar otro.';return;}state.d7=d6.concat(cd.v);state.dmg.clear();
   $('#caseNum').textContent=numTxt(state.d7);$('#paperNum').textContent='N.º '+numTxt(state.d7);$('#numIn').value=d6.join('');
   renderDigits(state.d7);renderMod10();renderLab();renderMini();renderLimits();
   $('#numMsg').textContent='';}
@@ -196,7 +196,7 @@ $('#cwList').innerHTML=[...Array(16)].map((_,x)=>{const c=encode(bits4(x));retur
   function show(){[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===sel)));const e=E[sel];
     const ex=C.slice(1,4).map(c=>xor(c,e).map((x,i)=>e[i]?`<b class="bad">${x}</b>`:x).join(''));
     $('#lgTxt').innerHTML=sel?`Fila <b>e = bit ${sel}</b>: las 16 válidas con el bit ${sel} dado vuelta, por ejemplo <span class="m">${ex.join(', ')}</span>. Todas dan síndrome <b>${syndrome(e).join('')}</b>, que es la fila ${sel} de H.`
-      :`Fila <b>C</b>: las 16 palabras válidas, por ejemplo <span class="m">${ex.join(', ')}</span>. Síndrome <b>000</b>: nada que corregir. Tocá otra fila.`;}
+      :`Fila <b>C</b>: las 16 palabras válidas, por ejemplo <span class="m">${ex.join(', ')}</span>. Síndrome <b>000</b>: nada que corregir. Se puede seleccionar otra fila.`;}
   show();
 })();
 let pickD=8;
@@ -227,7 +227,7 @@ function renderSyn(){
   const used=w.map((b,i)=>b?i:-1).filter(i=>i>=0);
   let txt=`Enviado <span class="m">${synW.slice(0,4).join('')} ${synW.slice(4).join('')}</span> · llegó <span class="m">${w.slice(0,4).join('')} ${w.slice(4).join('')}</span> · bits dañados: <b>${synFlip.size}</b><br>`;
   txt+=`<i>s</i> = <i>w</i>·<i>H</i> = filas ${used.map(i=>i+1).join(', ')||'ninguna'} de H: <span class="m">${used.map(i=>H[i].join('')).join(' ⊕ ')||'000'} = <b>${s.join('')}</b></span><br>`;
-  if(p<0)txt+=synFlip.size?`<b style="color:var(--err)">Síndrome 000 con errores:</b> el daño formó otra palabra válida.`:`Síndrome <b>000</b>: llegó bien, es el dígito <b>${synD}</b>. <b>Tocá un bit</b> para dañarlo.`;
+  if(p<0)txt+=synFlip.size?`<b style="color:var(--err)">Síndrome 000 con errores:</b> el daño formó otra palabra válida.`:`Síndrome <b>000</b>: llegó bien, es el dígito <b>${synD}</b>. Al seleccionar <b>un bit</b>, se daña.`;
   else txt+=`${s.join('')} es la <b>fila ${p+1}</b> de H → se da vuelta el <b>bit ${p+1}</b> → <span class="m">${c.join('')}</span> → dígito <b style="color:${val===synD?'var(--ok)':'var(--err)'}">${val}</b>${val===synD?' ✓ corregido':' ✕ corrigió mal: hubo más de un error (decodificación errónea silenciosa)'}`;
   $('#synTxt').innerHTML=txt;
 }
