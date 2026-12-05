@@ -884,6 +884,10 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
 .limcards .card{padding:14px 18px}
 .limcards h3{font-size:1.05rem;margin:2px 0}
 @media (max-width:820px){.fgrid,.hsub,.limgrid{grid-template-columns:1fr}}
+
+/* lectura en voz alta de las fórmulas */
+.e4 .say{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;width:fit-content;max-width:100%;margin:8px 0 0;padding:6px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:1.02rem;font-style:italic;line-height:1.35;color:var(--text);white-space:normal}
+.e4 .say::before{content:"Se lee";font-style:normal;font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 </style>
 
 <header class="topbar" aria-label="Barra de la presentación">
@@ -1564,7 +1568,7 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
       <div class="card r c1anim">
         <span class="k">Del número al símbolo, y el rayón</span>
         <svg id="c1Svg" viewBox="0 0 380 260" role="img" aria-label="Los dígitos del número se escriben en binario, una columna por dígito, y un rayón invierte una fila"></svg>
-        <p class="c1txt" id="c1Txt">Tocá «Ver la animación».</p>
+        <p class="c1txt" id="c1Txt">Con «Ver la animación» se muestra el recorrido.</p>
         <div class="row"><button class="btn small primary" id="c1Play">Ver la animación</button></div>
       </div>
       <div class="c1side">
@@ -1610,10 +1614,11 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
 <!-- ===== Bloque 2 · ¿Qué opciones había y qué decidimos? ===== -->
 <section class="slide e4" id="capacidad" data-title="E4 · 5 Peso, distancia y capacidad">
   <div class="in">
-    <div class="head"><p class="eyebrow r">5 · Peso, distancia y capacidad</p><h2 class="words">Con d = 3 se corrige 1 error o se detectan 2.</h2></div>
+    <div class="head"><p class="eyebrow r">5 · Peso, distancia y capacidad</p><h2 class="words">dₘᵢₙ = 3 ⟹ corrige 1 o detecta 2.</h2>
+    <p class="say r">«de mínima igual a tres implica: corrige uno o detecta dos»</p></div>
     <div class="grid3">
       <div class="card proof r"><span class="k">Peso w(x)</span><p>Cuántos <b>unos</b> tiene la palabra. <span class="m"><i>w</i>(101101) = 4</span>, <span class="m"><i>w</i>(000000) = 0</span>.</p></div>
-      <div class="card proof r"><span class="k">Distancia d(x, y)</span><p>En cuántas <b>posiciones son distintas</b>. Como ⊕ da 1 justo donde difieren: <span class="m"><i>d</i>(<i>x</i>, <i>y</i>) = <i>w</i>(<i>x</i> ⊕ <i>y</i>)</span>.</p></div>
+      <div class="card proof r"><span class="k">Distancia d(x, y)</span><p>En cuántas <b>posiciones son distintas</b>. Como ⊕ da 1 justo donde difieren: <span class="m"><i>d</i>(<i>x</i>, <i>y</i>) = <i>w</i>(<i>x</i> ⊕ <i>y</i>)</span>.</p><p class="say">«la distancia entre x e y es el peso de x XOR y»</p></div>
       <div class="card proof r"><span class="k">Patrón de error e</span><p>Si se envió <span class="m"><i>c</i></span> y llegó <span class="m"><i>w</i></span>, <span class="m"><i>e</i> = <i>c</i> ⊕ <i>w</i></span> marca con 1 los <b>bits dañados</b>, y <span class="m"><i>w</i>(<i>e</i>)</span> dice cuántos.</p></div>
     </div>
     <div class="grid2">
@@ -1679,6 +1684,7 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
 <section class="slide alt e4" id="matG" data-title="E4 · 8 Función de codificación">
   <div class="in">
     <div class="head"><p class="eyebrow r">8 · Función de codificación y matriz G · capa 1</p><h2 class="words">E(x) = x · G, con G = [ I₄ | A ].</h2>
+    <p class="say r">«E de x es igual a x por ge, con ge igual a la identidad de cuatro pegada con A» · «E va de zeta dos a la cuatro en zeta dos a la siete»</p>
     <p class="lead r" style="max-width:66ch"><b>Definición.</b> Cada dígito necesita <b>4 bits</b>: 2<sup>3</sup> = 8 no alcanza para 10 valores y 2<sup>4</sup> = 16 sí. La función de codificación <span class="m"><i>E</i> : ℤ<sub>2</sub><sup>4</sup> → ℤ<sub>2</sub><sup>7</sup></span> es inyectiva. Espacio <span class="m">(ℤ<sub>2</sub><sup>7</sup>, ⊕)</span>, con ⊕ la suma módulo 2 bit a bit: <span class="m">1 ⊕ 1 = 0</span>. Codificar es <span class="m"><i>c</i> = <i>x</i> · <i>G</i></span>: <b>sumar las filas de G donde el dato tiene un 1</b>. La identidad <b>copia el dato</b>; <span class="m"><i>A</i></span> arma los <b>3 bits de control</b>.</p></div>
     <div class="grid2" style="align-items:center">
       <div class="card r" style="justify-items:center"><div class="mx"><span><i>G</i> =</span><div class="bm" id="gMat"></div></div><p class="small">Azul: identidad (el dato se copia). Verde: <span class="m"><i>A</i></span> (los 3 bits de control).</p></div>
@@ -1689,7 +1695,8 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
 
 <section class="slide alt e4 dense" id="subgrupo" data-title="E4 · 9 Matriz H y código de grupo">
   <div class="in">
-    <div class="head"><p class="eyebrow r">9 · Matriz H y código de grupo · capa 1</p><h2 class="words">El código es el núcleo de un homomorfismo.</h2>
+    <div class="head"><p class="eyebrow r">9 · Matriz H y código de grupo · capa 1</p><h2 class="words">C = ker f, con f(w) = w · H.</h2>
+    <p class="say r">«ce es el núcleo de efe, con efe de w igual a w por hache»</p>
     <p class="lead r" style="max-width:70ch">Las 16 palabras código: <b class="cI">4 bits de dato</b> más <b class="cA">3 bits de control</b>. Al tocar una palabra se ve de qué filas de <span class="m"><i>G</i></span> sale; al tocar otra, se suman y el resultado también es válido.</p></div>
     <div class="cw cw8 r" id="cwList"></div>
     <div class="hsub">
@@ -1699,14 +1706,15 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
         <li><span class="m"><i>f</i>(<i>w</i>) = <i>w</i> · <i>H</i></span> es un <b>homomorfismo</b> de ℤ<sub>2</sub><sup>7</sup> en ℤ<sub>2</sub><sup>3</sup>, y C = ker <i>f</i>. El núcleo es un <b>subgrupo</b>: la suma de dos válidas es válida.</li>
         <li>Las 7 filas de H son <b>no nulas y distintas</b>, así que <span class="m"><i>d</i><sub>min</sub> = 3</span> (pesos 0, 3, 4, 7): <b>corrige 1</b> o detecta 2.</li>
         <li>Es el <b>bit de paridad</b> de la clase, con tres controles en vez de uno.</li>
-      </ul></div>
+      </ul><p class="say">«ge por hache es A XOR A, igual a cero»</p></div>
     </div>
   </div>
 </section>
 
 <section class="slide inv e4 dense" id="lagrange" data-title="E4 · 10 Clases laterales y Lagrange">
   <div class="in">
-    <div class="head"><p class="eyebrow r">10 · Clases laterales y Lagrange · capa 1</p><h2 class="words">128 palabras, 8 clases.</h2></div>
+    <div class="head"><p class="eyebrow r">10 · Clases laterales y Lagrange · capa 1</p><h2 class="words">|ℤ₂⁷| / |C| = 128 / 16 = 8.</h2>
+    <p class="say r">«el orden de zeta dos a la siete sobre el orden de ce: ciento veintiocho sobre dieciséis, ocho clases»</p></div>
     <div class="lggrid">
       <ol class="lgsteps r">
         <li>Al leer puede llegar cualquiera de las <b>2<sup>7</sup> = 128</b> palabras de 7 bits.</li>
@@ -1717,13 +1725,14 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
       </ol>
       <div class="r"><div class="lg" id="lgGrid" role="group" aria-label="Las 8 clases laterales"></div><p class="lgtxt" id="lgTxt"></p></div>
     </div>
-    <div class="note warn r"><b>Conclusión: código perfecto.</b> La <b>cota de Hamming</b> <span class="m">2<sup><i>r</i></sup> ≥ <i>m</i> + <i>r</i> + 1</span> pide <span class="m"><i>r</i> = 3</span>: 8 síndromes para “sin error” y 7 bits. Lagrange da 8 clases (<span class="m">16 · 8 = 128</span>). No sobra ningún síndrome: con 2 errores corrige hacia otra palabra, la <b>decodificación errónea silenciosa</b>, que detecta ℤ<sub>11</sub>.</div>
+    <div class="note warn r"><b>Conclusión: código perfecto.</b> La <b>cota de Hamming</b> <span class="m">2<sup><i>r</i></sup> ≥ <i>m</i> + <i>r</i> + 1</span> pide <span class="m"><i>r</i> = 3</span>: 8 síndromes para “sin error” y 7 bits. Lagrange da 8 clases (<span class="m">16 · 8 = 128</span>). No sobra ningún síndrome: con 2 errores corrige hacia otra palabra, la <b>decodificación errónea silenciosa</b>, que detecta ℤ<sub>11</sub>.<p class="say">«dos a la erre, mayor o igual que eme más erre más uno»</p></div>
   </div>
 </section>
 
 <section class="slide alt e4 dense" id="sindrome2" data-title="E4 · 11 Síndrome y decodificación">
   <div class="in">
-    <div class="head"><p class="eyebrow r">11 · Síndrome y decodificación · capa 1</p><h2 class="words">El síndrome indica el bit a corregir.</h2></div>
+    <div class="head"><p class="eyebrow r">11 · Síndrome y decodificación · capa 1</p><h2 class="words">s = w · H = e · H.</h2>
+    <p class="say r">«ese es igual a w por hache, igual a e por hache»</p></div>
     <div class="syngrid">
       <div class="card r">
         <ol class="steps4">
@@ -1744,7 +1753,8 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
 
 <section class="slide e4 dense" id="entrelazado" data-title="E4 · 12 Entrelazado">
   <div class="in">
-    <div class="head"><p class="eyebrow r">12 · Entrelazado · capa 2</p><h2 class="words">Cada palabra en una columna.</h2></div>
+    <div class="head"><p class="eyebrow r">12 · Entrelazado · capa 2</p><h2 class="words">Palabra i → columna i.</h2>
+    <p class="say r">«la palabra i va en la columna i; la fila j junta el bit j de todas»</p></div>
     <div class="ilv ilv3 r">
       <div><span class="k">1 · El problema</span>Un rayón es una <b>ráfaga</b>: daña bits <b>vecinos</b>, en la misma fila. Si cada dígito ocupa una fila, pierde <b class="bad">sus 7 bits</b>, y Hamming solo corrige <b>1</b>.</div>
       <div><span class="k">2 · Definición</span><b>Entrelazar</b> es escribir cada palabra <b>en vertical</b>, en su propia columna. No agrega bits: solo cambia <b>el orden</b> en que se escriben.</div>
@@ -1765,7 +1775,8 @@ td.mono{font-family:var(--f-mono);letter-spacing:0}
 
 <section class="slide alt e4 dense" id="mod11b" data-title="E4 · 13 Dígito verificador en ℤ11">
   <div class="in">
-    <div class="head"><p class="eyebrow r">13 · Dígito verificador en ℤ<sub>11</sub> · capa 3</p><h2 class="words">Detecta toda sustitución y toda transposición.</h2></div>
+    <div class="head"><p class="eyebrow r">13 · Dígito verificador en ℤ<sub>11</sub> · capa 3</p><h2 class="words">Σ wᵢ · dᵢ ≡ 0 (mod 11).</h2>
+    <p class="say r">«la suma de peso por dígito es congruente con cero, módulo once»</p></div>
     <div class="grid2 v11">
       <div class="card proof r">
         <span class="k">Definición</span>
@@ -2583,10 +2594,10 @@ const fmt=c=>c.slice(0,4).join('')+' '+c.slice(4).join('');
 let sel=[];
 function rowsOf(x){const b=bits4(x);return b.map((v,i)=>v?i:-1).filter(i=>i>=0);}
 function show(){const sp=[...box.children];sp.forEach(s=>s.classList.remove('ca','cb','cs'));
-  if(!sel.length){txt.innerHTML='Tocá una palabra para ver de dónde sale.';return;}
+  if(!sel.length){txt.innerHTML='Al seleccionar una palabra se ve de dónde sale.';return;}
   const a=sel[0];sp[a].classList.add('ca');
   if(sel.length<2){const r=rowsOf(a);
-    txt.innerHTML=`Dato <b>${a}</b> = <span class="m">${bits4(a).join('')}</span> → ${r.length?`sumo ${r.length>1?'las filas':'la fila'} <b>${r.map(i=>i+1).join(', ')}</b> de G: <span class="m">${r.map(i=>fmt(G[i])).join(' ⊕ ')} = <b>${fmt(words[a])}</b></span>`:'no se suma ninguna fila: <span class="m"><b>0000 000</b></span>'}. Ahora tocá otra para sumarlas.`;return;}
+    txt.innerHTML=`Dato <b>${a}</b> = <span class="m">${bits4(a).join('')}</span> → ${r.length?`sumo ${r.length>1?'las filas':'la fila'} <b>${r.map(i=>i+1).join(', ')}</b> de G: <span class="m">${r.map(i=>fmt(G[i])).join(' ⊕ ')} = <b>${fmt(words[a])}</b></span>`:'no se suma ninguna fila: <span class="m"><b>0000 000</b></span>'}. Al seleccionar otra, se suman.`;return;}
   const b=sel[1];sp[b].classList.add('cb');const k=a^b;sp[k].classList.add('cs');
   txt.innerHTML=`<span class="m">${fmt(words[a])} ⊕ ${fmt(words[b])} = ${fmt(words[k])}</span> <b style="color:var(--ok)">∈ C</b>: es la palabra del dato ${k}. La suma de dos válidas <b>siempre</b> es válida: C es cerrado por ⊕.`;}
 box.addEventListener('click',e=>{const t=e.target.closest('#cwList > span');if(!t)return;const i=[...box.children].indexOf(t);sel=sel.length>=2?[i]:sel.includes(i)?sel:[...sel,i];show();});
@@ -2648,7 +2659,7 @@ function renderMod10(){if(!$('#mod10Txt'))return;
   const d=state.d7.slice(),k=5,orig=d[k],alt=orig>=5?orig-5:orig+5,d2=d.slice();d2[k]=alt;const s1=wsum(d),s2=wsum(d2);
   $('#mod10Txt').innerHTML=`Con tu número: el 6.º dígito de ${orig} a ${alt} (peso 2) cambia la suma en ${2*(alt-orig)}.<br>ℤ<sub>10</sub>: ${s1} ≡ ${s1%10} y ${s2} ≡ ${s2%10} → <b style="color:var(--err)">no se detecta</b>.<br>ℤ<sub>11</sub>: ${s1} ≡ ${s1%11} y ${s2} ≡ ${s2%11} → <b style="color:var(--ok)">se detecta</b>.`;
 }
-function setNumber(d6){const cd=checkDigit(d6);if(cd.v===10){$('#numMsg').innerHTML='<b style="color:var(--err)">Este número no se emite:</b> su verificador sería 10. Probá con otro.';return;}state.d7=d6.concat(cd.v);state.dmg.clear();
+function setNumber(d6){const cd=checkDigit(d6);if(cd.v===10){$('#numMsg').innerHTML='<b style="color:var(--err)">Este número no se emite:</b> su verificador sería 10. Se debe ingresar otro.';return;}state.d7=d6.concat(cd.v);state.dmg.clear();
   $('#caseNum').textContent=numTxt(state.d7);$('#paperNum').textContent='N.º '+numTxt(state.d7);$('#numIn').value=d6.join('');
   renderDigits(state.d7);renderMod10();renderLab();renderMini();renderLimits();
   $('#numMsg').textContent='';}
@@ -2672,7 +2683,7 @@ $('#cwList').innerHTML=[...Array(16)].map((_,x)=>{const c=encode(bits4(x));retur
   function show(){[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===sel)));const e=E[sel];
     const ex=C.slice(1,4).map(c=>xor(c,e).map((x,i)=>e[i]?`<b class="bad">${x}</b>`:x).join(''));
     $('#lgTxt').innerHTML=sel?`Fila <b>e = bit ${sel}</b>: las 16 válidas con el bit ${sel} dado vuelta, por ejemplo <span class="m">${ex.join(', ')}</span>. Todas dan síndrome <b>${syndrome(e).join('')}</b>, que es la fila ${sel} de H.`
-      :`Fila <b>C</b>: las 16 palabras válidas, por ejemplo <span class="m">${ex.join(', ')}</span>. Síndrome <b>000</b>: nada que corregir. Tocá otra fila.`;}
+      :`Fila <b>C</b>: las 16 palabras válidas, por ejemplo <span class="m">${ex.join(', ')}</span>. Síndrome <b>000</b>: nada que corregir. Se puede seleccionar otra fila.`;}
   show();
 })();
 let pickD=8;
@@ -2703,7 +2714,7 @@ function renderSyn(){
   const used=w.map((b,i)=>b?i:-1).filter(i=>i>=0);
   let txt=`Enviado <span class="m">${synW.slice(0,4).join('')} ${synW.slice(4).join('')}</span> · llegó <span class="m">${w.slice(0,4).join('')} ${w.slice(4).join('')}</span> · bits dañados: <b>${synFlip.size}</b><br>`;
   txt+=`<i>s</i> = <i>w</i>·<i>H</i> = filas ${used.map(i=>i+1).join(', ')||'ninguna'} de H: <span class="m">${used.map(i=>H[i].join('')).join(' ⊕ ')||'000'} = <b>${s.join('')}</b></span><br>`;
-  if(p<0)txt+=synFlip.size?`<b style="color:var(--err)">Síndrome 000 con errores:</b> el daño formó otra palabra válida.`:`Síndrome <b>000</b>: llegó bien, es el dígito <b>${synD}</b>. <b>Tocá un bit</b> para dañarlo.`;
+  if(p<0)txt+=synFlip.size?`<b style="color:var(--err)">Síndrome 000 con errores:</b> el daño formó otra palabra válida.`:`Síndrome <b>000</b>: llegó bien, es el dígito <b>${synD}</b>. Al seleccionar <b>un bit</b>, se daña.`;
   else txt+=`${s.join('')} es la <b>fila ${p+1}</b> de H → se da vuelta el <b>bit ${p+1}</b> → <span class="m">${c.join('')}</span> → dígito <b style="color:${val===synD?'var(--ok)':'var(--err)'}">${val}</b>${val===synD?' ✓ corregido':' ✕ corrigió mal: hubo más de un error (decodificación errónea silenciosa)'}`;
   $('#synTxt').innerHTML=txt;
 }
