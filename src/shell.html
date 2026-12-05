@@ -1,0 +1,355 @@
+<meta charset="utf-8">
+<title>Grupo 29 · Proyecto integrador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Presentación estilo Apple: una idea por pantalla, tipografía grande y apretada, tarjetas de vidrio, colores del sistema iOS. */
+:root{
+  --bg:#FBFBFD; --bg-2:#F5F5F7; --surface:rgba(255,255,255,.78); --solid:#FFFFFF; --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.20);
+  --line:rgba(0,0,0,.09); --text:#1D1D1F; --muted:#6E6E73; --navy:#1D1D1F;
+  --accent:#007AFF; --accent-soft:rgba(0,122,255,.10); --indigo:#5856D6; --purple:#AF52DE;
+  --ok:#248A3D; --ok-soft:rgba(52,199,89,.14); --err:#D70015; --err-soft:rgba(255,59,48,.12); --warn:#C93400; --warn-soft:rgba(255,149,0,.14);
+  --blk-i:rgba(0,122,255,.10); --blk-a:rgba(52,199,89,.14);
+  --paper:#FBF8F0; --shadow:0 2px 6px rgba(0,0,0,.04),0 18px 48px -12px rgba(0,0,0,.14);
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+  --f-doc:"EB Garamond","Garamond","Times New Roman",serif;
+  --r:22px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000; --bg-2:#0B0B0C; --surface:rgba(28,28,30,.72); --solid:#1C1C1E; --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36);
+  --line:rgba(255,255,255,.12); --text:#F5F5F7; --muted:#A1A1A6; --navy:#F5F5F7;
+  --accent:#0A84FF; --accent-soft:rgba(10,132,255,.18); --indigo:#5E5CE6; --purple:#BF5AF2;
+  --ok:#30D158; --ok-soft:rgba(48,209,88,.16); --err:#FF453A; --err-soft:rgba(255,69,58,.16); --warn:#FF9F0A; --warn-soft:rgba(255,159,10,.16);
+  --blk-i:rgba(10,132,255,.20); --blk-a:rgba(48,209,88,.18); --shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px -20px rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000; --bg-2:#0B0B0C; --surface:rgba(28,28,30,.72); --solid:#1C1C1E; --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36);
+  --line:rgba(255,255,255,.12); --text:#F5F5F7; --muted:#A1A1A6; --navy:#F5F5F7;
+  --accent:#0A84FF; --accent-soft:rgba(10,132,255,.18); --indigo:#5E5CE6; --purple:#BF5AF2;
+  --ok:#30D158; --ok-soft:rgba(48,209,88,.16); --err:#FF453A; --err-soft:rgba(255,69,58,.16); --warn:#FF9F0A; --warn-soft:rgba(255,159,10,.16);
+  --blk-i:rgba(10,132,255,.20); --blk-a:rgba(48,209,88,.18); --shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px -20px rgba(0,0,0,.8); color-scheme:dark}
+/* Pantallas "cine": siempre oscuras */
+.inv{--bg:#000; --bg-2:#0B0B0C; --surface:rgba(28,28,30,.72); --solid:#1C1C1E; --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36);
+  --line:rgba(255,255,255,.12); --text:#F5F5F7; --muted:#A1A1A6; --navy:#F5F5F7; --accent:#2997FF; --accent-soft:rgba(41,151,255,.18);
+  --ok:#30D158; --ok-soft:rgba(48,209,88,.16); --err:#FF453A; --err-soft:rgba(255,69,58,.16); --warn:#FF9F0A; --warn-soft:rgba(255,159,10,.16);
+  --blk-i:rgba(10,132,255,.20); --blk-a:rgba(48,209,88,.18); color-scheme:dark; background:#000; color:var(--text)}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f);font-size:17px;line-height:1.47;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;color:var(--navy);text-wrap:balance}
+h1{font-size:clamp(2.8rem,8vw,6.2rem);font-weight:700;letter-spacing:-.045em;line-height:1.02}
+h2{font-size:clamp(2rem,5.2vw,4rem);font-weight:700;letter-spacing:-.038em;line-height:1.06}
+h3{font-size:clamp(1.15rem,1.7vw,1.4rem);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+.grad{background:linear-gradient(90deg,#2997FF 0%,#7A5CFF 45%,#C86DD7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad2{background:linear-gradient(90deg,#30D158,#2997FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:clamp(1rem,1.5vw,1.2rem);font-weight:600;color:var(--accent);letter-spacing:-.01em}
+.lead{font-size:clamp(1.1rem,1.9vw,1.5rem);color:var(--muted);font-weight:500;line-height:1.35;max-width:38ch;letter-spacing:-.02em}
+.lead b{color:var(--text);font-weight:600}
+.small{font-size:.86rem;color:var(--muted)}
+.m{font-family:var(--f-math);font-size:1.08em;letter-spacing:0}
+.mono{font-family:var(--f-mono);letter-spacing:0}
+.op{font-family:"Cambria Math","STIX Two Math","DejaVu Sans","Segoe UI Symbol",sans-serif;font-size:.9em;line-height:1}
+
+/* Diapositivas */
+.slide{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:grid;align-content:center;position:relative;
+  padding:max(84px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left));overflow:hidden}
+.slide.alt{background:var(--bg-2)}
+.in{max-width:1120px;width:100%;margin:0 auto;display:grid;gap:clamp(18px,2.6vw,32px)}
+.in.center{justify-items:center;text-align:center}
+.in.center .lead{margin-inline:auto}
+.head{display:grid;gap:12px}
+
+/* Barra, progreso y puntos */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+.topbar .brand{font-weight:600;font-size:.95rem;white-space:nowrap;flex:1;letter-spacing:-.02em}
+.topbar .now{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.progress{position:fixed;left:0;top:calc(48px + env(safe-area-inset-top));height:2px;background:var(--accent);width:0;z-index:51}
+.rail{position:fixed;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:9px}
+.rail a{width:7px;height:7px;border-radius:50%;background:var(--fill-2);display:block;transition:transform .3s,background .3s}
+.rail a.on{background:var(--accent);transform:scale(1.5)}
+@media (max-width:760px){.rail{display:none}.topbar .now{display:none}html{scroll-snap-type:y proximity}#fsBtn{display:none}}
+.topbar button{white-space:nowrap}
+html.loose{scroll-snap-type:y proximity}
+body.on-inv .topbar{background:rgba(0,0,0,.55);border-bottom-color:rgba(255,255,255,.12);color:#f5f5f7}
+body.on-inv .topbar .now{color:rgba(245,245,247,.6)}
+body.on-inv .topbar button{color:#2997FF}
+
+/* Botones y controles iOS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;border:none;background:var(--fill);padding:.62em 1.15em;border-radius:980px;cursor:pointer;font-weight:500;font-size:.95rem;transition:transform .15s,background .2s;color:var(--accent);-webkit-tap-highlight-color:transparent}
+.btn:hover{background:var(--fill-2)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{font-size:.85rem;padding:.45em .95em}
+.btn.plain{background:none;padding:.4em .6em}
+.btn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.link{color:var(--accent);background:none;border:none;cursor:pointer;font-weight:500;padding:0}
+.seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg button{border:none;background:none;padding:.42em .9em;border-radius:8px;font-size:.85rem;font-weight:500;cursor:pointer;color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--solid);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+select{appearance:none;-webkit-appearance:none;max-width:100%;background:var(--fill) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%238E8E93' stroke-width='1.8' stroke-linecap='round'/></svg>") no-repeat right 12px center;border:none;border-radius:10px;padding:.5em 2.2em .5em .85em;font-size:.9rem}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:var(--fill-2);position:relative;cursor:pointer;transition:background .25s;margin:0}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .25s}
+.switch input:checked{background:#34C759}
+.switch input:checked::after{transform:translateX(18px)}
+
+/* Tarjetas */
+.card{background:var(--surface);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-radius:var(--r);padding:clamp(18px,2.2vw,28px);display:grid;gap:12px;align-content:start;min-width:0;box-shadow:var(--shadow)}
+.card .k{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.src{font-size:.8rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.note{border-radius:18px;padding:16px 18px;background:var(--accent-soft);font-size:.98rem}
+.note.ok{background:var(--ok-soft)}.note.warn{background:var(--warn-soft)}
+.note b{font-weight:600}
+.big{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700;letter-spacing:-.045em;line-height:1}
+.stat{display:grid;gap:4px}
+.stat .v{font-family:var(--f-math);font-size:clamp(2rem,4vw,3rem);line-height:1.05;white-space:nowrap}
+.stat p{color:var(--muted);font-size:.95rem}
+.reqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}
+@media (max-width:820px){.reqs{grid-template-columns:minmax(0,1fr)}}
+.reqs .card .big{font-size:2.4rem}
+
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:.7em .9em;border-bottom:.5px solid var(--line);vertical-align:top}
+thead th{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.tcard{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow-x:auto}
+tr.hl td{background:var(--accent-soft)}
+td.mono{font-family:var(--f-mono);letter-spacing:0}
+.tag{display:inline-flex;align-items:center;gap:.35em;font-size:.8rem;padding:.2em .6em;border-radius:99px;white-space:nowrap;font-weight:600}
+.tag.ok{color:var(--ok);background:var(--ok-soft)}.tag.bad{color:var(--err);background:var(--err-soft)}.tag.warn{color:var(--warn);background:var(--warn-soft)}.tag.info{color:var(--accent);background:var(--accent-soft)}
+
+.hbars{display:grid;gap:12px}
+.hbar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 4.6em;gap:12px;align-items:center;font-size:.95rem}
+.hbar .tr{height:12px;background:var(--fill);border-radius:99px;overflow:hidden}
+.hbar .tr span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2997FF,#7A5CFF)}
+.hbar .pc{font-family:var(--f-mono);text-align:right;font-weight:600}
+@media (max-width:560px){.hbar{grid-template-columns:minmax(0,1fr) 4.6em}.hbar .tr{grid-column:1/-1;grid-row:2}}
+
+/* Matrices */
+.mx{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-math);font-size:clamp(1.05rem,1.8vw,1.3rem);flex-wrap:wrap}
+.bm{position:relative;display:inline-grid;padding:4px 12px;row-gap:3px}
+.bm::before,.bm::after{content:"";position:absolute;top:0;bottom:0;width:7px;border:1.6px solid currentColor}
+.bm::before{left:0;border-right:none}.bm::after{right:0;border-left:none}
+.bm .row{display:flex;gap:3px}
+.bm .c{width:1.9em;text-align:center;padding:2px 0;border-radius:6px}
+.bm .c.i{background:var(--blk-i)}.bm .c.a{background:var(--blk-a)}
+.bm .row.on .c{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.bm .row.hit .c{background:var(--ok-soft)!important;box-shadow:inset 0 0 0 1.5px var(--ok)}
+.rl{display:grid;row-gap:3px;font-size:.78rem;color:var(--muted);font-family:var(--f);padding:4px 0}
+.rl span{height:calc(1.95em + 1px);display:flex;align-items:center}
+.cw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cw span{font-family:var(--f-mono);font-size:.92rem;text-align:center;padding:.6em 0;border-radius:14px;background:var(--fill);letter-spacing:0}
+.cw span small{display:block;font-size:.72rem;color:var(--muted);font-family:var(--f)}
+@media (max-width:520px){.cw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proof{display:grid;gap:8px}
+.eq{font-family:var(--f-math);font-size:clamp(1.05rem,1.8vw,1.3rem);padding:12px 16px;background:var(--fill);border-radius:14px;overflow-x:auto;white-space:nowrap;letter-spacing:0}
+
+/* Módulo 11 */
+.digits{display:flex;gap:8px;flex-wrap:wrap}
+.dg{width:50px;display:grid;gap:3px;text-align:center;font-family:var(--f-mono)}
+.dg .d{font-size:1.45rem;font-weight:600;background:var(--fill);border-radius:12px;padding:6px 0}
+.dg .w,.dg .p{font-size:.78rem;color:var(--muted)}
+.dg.ver .d{background:var(--accent);color:#fff}
+.dg.chg .d{background:var(--err);color:#fff}
+.numin{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.numin input{font-family:var(--f-mono);font-size:1.25rem;width:9ch;padding:.35em .7em;border-radius:12px;border:none;background:var(--fill);letter-spacing:.14em}
+.calc{font-family:var(--f-math);font-size:1.1rem;overflow-wrap:anywhere;letter-spacing:0}
+.clock{width:min(260px,70vw);height:auto}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{width:40px;height:40px;border-radius:12px;border:none;background:var(--fill);cursor:pointer;font-family:var(--f-mono);font-size:1rem}
+.pick button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+.xor{font-family:var(--f-mono);display:grid;gap:4px;letter-spacing:0}
+.xor .res{border-top:.5px solid var(--line);padding-top:6px;font-weight:600;color:var(--accent)}
+.flipbits{display:flex;gap:6px;flex-wrap:wrap}
+.flipbits button{width:44px;height:52px;border-radius:12px;border:none;background:var(--fill);cursor:pointer;font-family:var(--f-mono);font-size:1.2rem;display:grid;place-items:center;line-height:1;transition:transform .15s}
+.flipbits button:active{transform:scale(.92)}
+.flipbits button small{font-size:.6rem;color:var(--muted);font-family:var(--f)}
+.flipbits button.one{background:var(--text);color:var(--bg)}
+.flipbits button.one small{color:var(--bg);opacity:.7}
+.flipbits button.err{box-shadow:0 0 0 2.5px var(--err)}
+.flipbits .gap{width:10px}
+.status{font-size:.88rem;color:var(--muted)}
+
+/*@@CSS@@*/
+</style>
+
+<header class="topbar" aria-label="Barra de la presentación">
+  <span class="brand">Grupo 29</span>
+  <span class="now" id="nowTxt"></span>
+  <button class="btn plain small" id="fsBtn" title="Pantalla completa (tecla F)">Pantalla completa</button>
+  <button class="btn plain small" id="themeBtn" title="Cambiar entre claro y oscuro">Tema</button>
+  <button class="btn plain small" id="sndBtn" aria-pressed="false" title="Activar o silenciar los efectos de sonido">Sonido: apagado</button>
+</header>
+<div class="progress" id="progress"></div>
+<nav class="rail" id="rail" aria-label="Pantallas"></nav>
+
+<main>
+<!--@@SLIDES@@-->
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G_OK=typeof window.gsap!=='undefined';
+const ST_OK=G_OK&&typeof window.ScrollTrigger!=='undefined';
+if(ST_OK){gsap.registerPlugin(ScrollTrigger);
+  /* Cada vez que recalcula (al cargar, al cambiar el tamaño de la ventana, al cerrar el teatro…) ScrollTrigger lleva
+     el scroll a 0 por un instante para medir. Con scroll-snap obligatorio el navegador ignora ese salto, y con
+     scroll-behavior:smooth lo anima: en los dos casos mide como si la página no estuviera scrolleada, las animaciones
+     quedan corridas y la pantalla que se está viendo se atenúa. Mientras mide, sin snap y con scroll instantáneo. */
+  const root=document.documentElement;let prevSnap='',prevSb='';
+  /* leer un estilo calculado obliga al navegador a aplicar el cambio antes de que ScrollTrigger mueva el scroll */
+  ScrollTrigger.addEventListener('refreshInit',()=>{prevSnap=root.style.scrollSnapType;prevSb=root.style.scrollBehavior;root.style.scrollSnapType='none';root.style.scrollBehavior='auto';void getComputedStyle(root).scrollSnapType;});
+  ScrollTrigger.addEventListener('refresh',()=>{root.style.scrollSnapType=prevSnap;root.style.scrollBehavior=prevSb;});}
+
+/* ================= Registro de etapas =================
+   Cada etapa agrega lo suyo sin tocar el motor:
+   ON_ENTER[id]  animación al llegar a la pantalla con ese id
+   ON_START      se corre al cargar, antes de preparar las animaciones
+   ON_READY      se corre al final, con las animaciones listas
+   ON_REDUCED    se corre en lugar de las animaciones si el usuario pidió menos movimiento */
+const ON_ENTER={},ON_START=[],ON_READY=[],ON_REDUCED=[];
+
+/* ================= Navegación ================= */
+const slides=$$('section.slide'),rail=$('#rail');
+slides.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.title=s.dataset.title;a.setAttribute('aria-label',s.dataset.title);rail.appendChild(a);});
+let cur=0;
+function setCur(i){cur=i;[...rail.children].forEach((d,k)=>d.classList.toggle('on',k===i));$('#nowTxt').textContent=`${i+1} / ${slides.length} · ${slides[i].dataset.title}`;document.body.classList.toggle('on-inv',slides[i].classList.contains('inv'));document.documentElement.classList.toggle('loose',slides[i].offsetHeight>innerHeight*1.04);}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(slides.indexOf(e.target));});},{rootMargin:'-45% 0px -50% 0px'});
+slides.forEach(s=>io.observe(s));setCur(0);
+/* Salto instantáneo: sin snap ni scroll suave (si no, el navegador lo ignora o lo anima).
+   Leer un estilo calculado obliga a aplicar el cambio antes de mover; con ScrollTrigger se mueve con su propia
+   función de scroll para que su valor en caché quede al día. */
+const scrollFn=ST_OK?ScrollTrigger.getScrollFunc(window):y=>scrollTo(0,y);
+function jump(y){const r=document.documentElement,s=r.style.scrollSnapType,b=r.style.scrollBehavior;r.style.scrollSnapType='none';r.style.scrollBehavior='auto';void getComputedStyle(r).scrollSnapType;
+  scrollFn(Math.max(0,Math.round(y)));r.style.scrollSnapType=s;r.style.scrollBehavior=b;if(ST_OK)ScrollTrigger.update();}
+/* Posición como "pantalla + desplazamiento dentro de ella", que sigue valiendo aunque cambie el alto de las pantallas */
+function spot(){const i=cur,s=slides[i];return {id:s.id,dy:Math.max(0,scrollY-s.offsetTop)};}
+function backTo(p){const s=p&&document.getElementById(p.id);if(!s)return;jump(s.offsetTop+Math.min(p.dy||0,Math.max(0,s.offsetHeight-innerHeight)));setCur(slides.indexOf(s));}
+/* Al cambiar el tamaño de la ventana (o entrar y salir de pantalla completa) las pantallas cambian de alto:
+   se recalculan las animaciones de scroll y se vuelve a la pantalla en la que se estaba */
+let rzT=0,rzSpot=null;
+addEventListener('resize',()=>{if(!rzSpot)rzSpot=spot();clearTimeout(rzT);rzT=setTimeout(()=>{const p=rzSpot;rzSpot=null;if(ST_OK)ScrollTrigger.refresh();backTo(p);},250);});
+/* Al recargar, el navegador restaura el scroll mientras ScrollTrigger mide, ignora su salto a 0 y todo queda corrido.
+   Por eso la posición la restauramos nosotros: primero se mide con la página arriba y después se vuelve a donde estaba.
+   Las tipografías e imágenes terminan de cargar después de la primera medición: también se vuelve a medir al final. */
+if(ST_OK){
+  ScrollTrigger.clearScrollMemory('manual');
+  addEventListener('pagehide',()=>{try{sessionStorage.setItem('g29-spot',JSON.stringify(spot()));}catch(e){}});
+  const late=first=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    let p=null;if(first&&!location.hash){try{p=JSON.parse(sessionStorage.getItem('g29-spot')||'null');}catch(e){}}
+    else if(!first)p=spot();
+    if(p)jump(0);ScrollTrigger.refresh();if(p)backTo(p);else setCur(cur);}));
+  if(document.readyState==='complete')late(true);else addEventListener('load',()=>late(true),{once:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>late(false));}
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(100*scrollY/Math.max(1,h.scrollHeight-innerHeight))+'%';},{passive:true});
+function go(i){SFX.play('transicion',.35);slides[Math.max(0,Math.min(slides.length-1,i))].scrollIntoView({behavior:REDUCED?'auto':'smooth'});}
+document.addEventListener('keydown',e=>{
+  if(!$('#theater').hidden){if(e.key==='Escape')closeTheater();else if((e.key==='ArrowRight'||e.key===' ')&&!$('#thNext').hidden){e.preventDefault();$('#thNext').click();}return;}
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==='f'||e.key==='F'){toggleFs();return;}
+  if(['ArrowDown','PageDown','ArrowRight'].includes(e.key)){e.preventDefault();go(cur+1);}
+  if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(cur-1);}
+});
+/* ================= Sonido ================= */
+/* Los efectos se sintetizan en vivo con Web Audio: tonos senoidales cortos, campanitas y un barrido de aire,
+   al estilo de los sonidos del sistema de iOS. No dependen de archivos y funcionan sin internet. */
+const SFX=(()=>{
+  let ctx=null,out=null,noiseBuf=null;const last={};
+  function ac(){
+    if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();
+      const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.002;comp.release.value=.12;
+      out=ctx.createGain();out.gain.value=.9;out.connect(comp);comp.connect(ctx.destination);}
+    if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx;}
+  /* envolvente: sube rápido y cae en forma exponencial, sin clics */
+  function env(g,t,peak,attack,dur){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+dur);}
+  function tone(t,{f0,f1=f0,dur=.08,gain=.3,attack=.003,type='sine'}){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.8);
+    env(g,t,gain,attack,dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.02);}
+  /* campanita: fundamental + parciales inarmónicos suaves */
+  function bell(t,f,{dur=.6,gain=.25}={}){[[1,1],[2.76,.22],[5.4,.06]].forEach(([r,a])=>tone(t,{f0:f*r,dur:dur/(r>1?1.8:1),gain:gain*a,attack:.002}));}
+  function noise(t,{f0,f1=f0,dur=.2,gain=.3,q=1,attack=.01,type='bandpass'}){
+    if(!noiseBuf){noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuf;f.type=type;f.Q.value=q;
+    f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    env(g,t,gain,attack,dur);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+dur+.02);}
+  const V={
+    click:(t,v)=>{noise(t,{f0:4200,dur:.018,gain:v*.55,q:.8,attack:.0008,type:'highpass'});tone(t,{f0:1500,f1:1100,dur:.03,gain:v*.22,attack:.001});},
+    toggle:(t,v)=>tone(t,{f0:620,f1:1150,dur:.055,gain:v*.7,attack:.002}),
+    seleccion:(t,v)=>{tone(t,{f0:880,dur:.07,gain:v*.5});tone(t+.055,{f0:1320,dur:.09,gain:v*.45});},
+    transicion:(t,v)=>{noise(t,{f0:420,f1:2400,dur:.3,gain:v*.45,q:1.1,attack:.11});tone(t,{f0:520,f1:760,dur:.24,gain:v*.06,attack:.06});},
+    escaneo:(t,v)=>{bell(t,1568,{dur:.7,gain:v*.4});bell(t+.09,2093,{dur:.8,gain:v*.38});},
+    abrir:(t,v)=>{tone(t,{f0:784,dur:.11,gain:v*.4,attack:.004});tone(t+.065,{f0:1175,dur:.16,gain:v*.4,attack:.004});},
+    cerrar:(t,v)=>{tone(t,{f0:1175,dur:.1,gain:v*.35,attack:.004});tone(t+.06,{f0:784,dur:.15,gain:v*.35,attack:.004});},
+    acierto:(t,v)=>{bell(t,1319,{dur:.5,gain:v*.35});bell(t+.08,1760,{dur:.6,gain:v*.35});},
+    error:(t,v)=>{tone(t,{f0:330,dur:.09,gain:v*.35,type:'triangle'});tone(t+.12,{f0:294,dur:.12,gain:v*.35,type:'triangle'});},
+    logro:(t,v)=>[1047,1319,1568,2093].forEach((f,i)=>bell(t+i*.075,f,{dur:.9,gain:v*.28}))
+  };
+  return {on:false,
+    play(n,v=.5){if(!this.on||!V[n])return;const c=ac();if(!c)return;const t=c.currentTime+.005;
+      if(last[n]&&t-last[n]<.04)return;last[n]=t;try{V[n](t,v);}catch(e){}}};
+})();
+try{SFX.on=localStorage.getItem('sfx')==='1';}catch(e){}
+function paintSnd(){const b=$('#sndBtn');b.textContent='Sonido: '+(SFX.on?'activado':'apagado');b.setAttribute('aria-pressed',String(SFX.on));}
+$('#sndBtn').addEventListener('click',()=>{SFX.on=!SFX.on;try{localStorage.setItem('sfx',SFX.on?'1':'0');}catch(e){}paintSnd();SFX.play('click',.4);});
+/* click genérico; los botones que ya tienen su propio sonido quedan afuera para que no se superpongan */
+document.addEventListener('click',e=>{if(e.target.closest('.bit'))SFX.play('toggle',.35);else if(e.target.closest('#sndBtn,#thClose,#scanBtn,[data-go],[data-limit]'))return;else if(e.target.closest('button,.stg,.flip'))SFX.play('click',.3);});
+paintSnd();
+function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+$('#fsBtn').addEventListener('click',toggleFs);
+if(!document.fullscreenEnabled)$('#fsBtn').hidden=true;
+$('#themeBtn').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';});
+
+/*@@JS@@*/
+
+/* ================= Animaciones al entrar en cada pantalla ================= */
+function splitWords(h){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.nodeValue.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}const o=document.createElement('span');o.className='wd';const i=document.createElement('span');i.textContent=t;o.appendChild(i);f.appendChild(o);});c.replaceWith(f);}else if(c.nodeType===1&&!c.classList.contains('m'))walk(c);});};walk(h);}
+function wrapOps(){const w=document.createTreeWalker($('main'),NodeFilter.SHOW_TEXT);const list=[];while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.includes('⊕')&&!n.parentElement.closest('svg,.xor,.acc,#synTxt,.op'))list.push(n);}
+  list.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split('⊕').forEach((t,i)=>{if(i){const s=document.createElement('span');s.className='op';s.textContent='⊕';f.appendChild(s);}f.appendChild(document.createTextNode(t));});n.replaceWith(f);});}
+function countUp(e,dec){const v=parseFloat(e.dataset.count),o={n:0};gsap.to(o,{n:v,duration:1.6,ease:'power3.out',delay:.3,onUpdate:()=>e.textContent=o.n.toFixed(dec).replace('.',',')});}
+function setupReveal(){
+  $$('h2.words').forEach(splitWords);
+  if(!ST_OK||REDUCED){ON_REDUCED.forEach(f=>f());return;}
+  slides.forEach(s=>{
+    const words=s.querySelectorAll('.wd>span'),items=[...s.querySelectorAll('.r')];
+    /* las tarjetas .zoomin tienen además un acercamiento con scrub: no hay que borrarles el transform */
+    const plain=items.filter(e=>!e.classList.contains('zoomin')),zoom=items.filter(e=>e.classList.contains('zoomin'));
+    gsap.set(words,{yPercent:110});gsap.set(items,{opacity:0,y:40,filter:'blur(10px)'});
+    ScrollTrigger.create({trigger:s,start:'top 65%',once:true,onEnter:()=>{
+      const tl=gsap.timeline();
+      tl.to(words,{yPercent:0,duration:.9,stagger:.045,ease:'expo.out'});
+      const at=words.length?'-=.6':0;
+      if(plain.length)tl.to(plain,{opacity:1,y:0,filter:'blur(0px)',duration:.9,stagger:.08,ease:'expo.out',clearProps:'filter,transform'},at);
+      if(zoom.length)tl.to(zoom,{opacity:1,y:0,filter:'blur(0px)',duration:.9,stagger:.08,ease:'expo.out',clearProps:'filter'},plain.length?'<':at);
+      if(ON_ENTER[s.id])ON_ENTER[s.id](s);
+    }});
+    /* salida: leve profundidad al dejar la pantalla.
+       En pantallas más altas que la ventana empieza más tarde, para no atenuar lo que todavía se está leyendo. */
+    const inner=s.querySelector('.in');
+    gsap.fromTo(inner,{scale:1,opacity:1},{scale:.94,opacity:.35,ease:'none',immediateRender:false,scrollTrigger:{trigger:s,start:()=>s.offsetHeight>innerHeight*1.04?'bottom 45%':'bottom 70%',end:'bottom 5%',scrub:true,invalidateOnRefresh:true}});
+  });
+}
+
+/* ================= Inicio ================= */
+ON_START.forEach(f=>f());
+wrapOps();setupReveal();
+ON_READY.forEach(f=>f());
+})();
+</script>

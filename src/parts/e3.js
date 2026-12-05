@@ -116,3 +116,4 @@ up3w(false);
 console.assert(rk(14)==='r²'&&order(2)==='CDAB'&&turno(3,1)===1,'E3 datos');
 return{ciclo:genRun};
 })();
+Object.assign(ON_ENTER,{'e3-ciclico':()=>E3.ciclo()});
