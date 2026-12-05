@@ -1,0 +1,35 @@
+
+/* ===== Común: letras animadas, portada general y separadores de etapa ===== */
+:root{--k1:#007AFF;--k2:#28A745;--k3:#FF9500;--k4:#AF52DE;--faint:color-mix(in srgb,var(--muted) 60%,transparent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--k1:#0A84FF;--k2:#30D158;--k3:#FF9F0A;--k4:#BF5AF2}}
+:root[data-theme="dark"],.inv{--k1:#0A84FF;--k2:#30D158;--k3:#FF9F0A;--k4:#BF5AF2}
+
+/* letras animadas */
+.chars .ltr{display:inline-block;will-change:transform}
+.chars .lwd{display:inline-block;white-space:nowrap}
+.chars .grad .ltr{background:linear-gradient(90deg,#2997FF 0%,#7A5CFF 45%,#C86DD7 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.chars .grad .lwd .ltr:nth-child(2){background-position:100% 0}
+
+/* portada general */
+.logo-card{background:#fff;border-radius:26px;padding:clamp(14px,2vw,22px) clamp(20px,3vw,34px);box-shadow:0 30px 80px -30px rgba(0,40,120,.35),0 0 0 .5px rgba(0,0,0,.06);display:inline-block}
+.logo-card img{display:block;width:clamp(220px,34vw,380px);height:auto}
+.mega{font-size:clamp(3.6rem,13vw,10rem);font-weight:800;letter-spacing:-.06em;line-height:.95}
+.stgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:980px}
+@media (max-width:760px){.stgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stg{text-align:left;border:none;font:inherit;color:inherit;cursor:pointer;background:var(--surface);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-radius:20px;padding:16px;display:grid;gap:4px;box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.stg:hover{transform:translateY(-4px) scale(1.02)}
+.stg .n{font-size:.8rem;font-weight:600;color:var(--accent)}
+.stg .t{font-weight:600;font-size:1.02rem;line-height:1.25;letter-spacing:-.02em}
+.stg .s{font-size:.82rem;color:var(--muted)}
+.stg .tm{font-size:.78rem;color:var(--muted);font-family:var(--f-mono);margin-top:4px}
+.stg.soon{opacity:.45;cursor:default}.stg.soon:hover{transform:none}
+
+/* separador de etapa (cine) */
+.divider .in{justify-items:center;text-align:center}
+.divider .num{font-size:clamp(9rem,30vw,22rem);font-weight:800;letter-spacing:-.07em;line-height:.8;
+  background:linear-gradient(180deg,#fff 10%,rgba(255,255,255,.08) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+.divider .num.blue{background:linear-gradient(180deg,#2997FF 0%,rgba(41,151,255,.06) 95%);-webkit-background-clip:text;background-clip:text}
+.divider .tag{font-size:clamp(1rem,1.6vw,1.25rem);font-weight:600;color:var(--accent);letter-spacing:.02em}
+.divider h2{max-width:18ch}
+.divider .lead{margin-inline:auto;max-width:52ch}
+.divider .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 45% at 50% 40%,rgba(41,151,255,.22),transparent 70%)}

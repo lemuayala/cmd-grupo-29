@@ -131,3 +131,4 @@ function pickRole(k){if(pick.length===2)pick=[];pick.push(k);Object.values(hn).f
   $('#roleBig').textContent=big;$('#roleWhy').innerHTML=`<div>${why}</div>`;$('#roleTxt').className='vrd '+(ok?'ok':'no');}
 return{s1:()=>{},s4:stackIn,s5:()=>{setTimeout(()=>{pickRole('Ayudante');pickRole('Editor');},900);}};
 })();
+Object.assign(ON_ENTER,{'e1-s4':()=>E1.s4(),'e1-s5':()=>E1.s5()});

@@ -11,8 +11,8 @@
 .rsub{font-size:13px;fill:var(--muted);text-anchor:middle;dominant-baseline:central;font-family:var(--f)}
 .rarc{fill:none;stroke:var(--accent);stroke-width:2.5;opacity:.3;transition:opacity .3s}
 .ring.moving .rarc{opacity:1}
-.dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.dist span{padding:9px 0;border-radius:12px;text-align:center;font-weight:600;font-size:.92rem;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.e3 .dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.e3 .dist span{padding:9px 0;border-radius:12px;text-align:center;font-weight:600;font-size:.92rem;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent)}
 .e1info.okc{background:var(--ok-soft)}
 .e1info.okc .k{color:var(--ok)}
 /* tabla */
