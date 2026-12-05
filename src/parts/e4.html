@@ -77,10 +77,11 @@
 <!-- ===== Bloque 2 · ¿Qué opciones había y qué decidimos? ===== -->
 <section class="slide e4" id="capacidad" data-title="E4 · 5 Peso, distancia y capacidad">
   <div class="in">
-    <div class="head"><p class="eyebrow r">5 · Peso, distancia y capacidad</p><h2 class="words">Con d = 3 se corrige 1 error o se detectan 2.</h2></div>
+    <div class="head"><p class="eyebrow r">5 · Peso, distancia y capacidad</p><h2 class="words">dₘᵢₙ = 3 ⟹ corrige 1 o detecta 2.</h2>
+    <p class="say r">«de mínima igual a tres implica: corrige uno o detecta dos»</p></div>
     <div class="grid3">
       <div class="card proof r"><span class="k">Peso w(x)</span><p>Cuántos <b>unos</b> tiene la palabra. <span class="m"><i>w</i>(101101) = 4</span>, <span class="m"><i>w</i>(000000) = 0</span>.</p></div>
-      <div class="card proof r"><span class="k">Distancia d(x, y)</span><p>En cuántas <b>posiciones son distintas</b>. Como ⊕ da 1 justo donde difieren: <span class="m"><i>d</i>(<i>x</i>, <i>y</i>) = <i>w</i>(<i>x</i> ⊕ <i>y</i>)</span>.</p></div>
+      <div class="card proof r"><span class="k">Distancia d(x, y)</span><p>En cuántas <b>posiciones son distintas</b>. Como ⊕ da 1 justo donde difieren: <span class="m"><i>d</i>(<i>x</i>, <i>y</i>) = <i>w</i>(<i>x</i> ⊕ <i>y</i>)</span>.</p><p class="say">«la distancia entre x e y es el peso de x XOR y»</p></div>
       <div class="card proof r"><span class="k">Patrón de error e</span><p>Si se envió <span class="m"><i>c</i></span> y llegó <span class="m"><i>w</i></span>, <span class="m"><i>e</i> = <i>c</i> ⊕ <i>w</i></span> marca con 1 los <b>bits dañados</b>, y <span class="m"><i>w</i>(<i>e</i>)</span> dice cuántos.</p></div>
     </div>
     <div class="grid2">
@@ -146,6 +147,7 @@
 <section class="slide alt e4" id="matG" data-title="E4 · 8 Función de codificación">
   <div class="in">
     <div class="head"><p class="eyebrow r">8 · Función de codificación y matriz G · capa 1</p><h2 class="words">E(x) = x · G, con G = [ I₄ | A ].</h2>
+    <p class="say r">«E de x es igual a x por ge, con ge igual a la identidad de cuatro pegada con A» · «E va de zeta dos a la cuatro en zeta dos a la siete»</p>
     <p class="lead r" style="max-width:66ch"><b>Definición.</b> Cada dígito necesita <b>4 bits</b>: 2<sup>3</sup> = 8 no alcanza para 10 valores y 2<sup>4</sup> = 16 sí. La función de codificación <span class="m"><i>E</i> : ℤ<sub>2</sub><sup>4</sup> → ℤ<sub>2</sub><sup>7</sup></span> es inyectiva. Espacio <span class="m">(ℤ<sub>2</sub><sup>7</sup>, ⊕)</span>, con ⊕ la suma módulo 2 bit a bit: <span class="m">1 ⊕ 1 = 0</span>. Codificar es <span class="m"><i>c</i> = <i>x</i> · <i>G</i></span>: <b>sumar las filas de G donde el dato tiene un 1</b>. La identidad <b>copia el dato</b>; <span class="m"><i>A</i></span> arma los <b>3 bits de control</b>.</p></div>
     <div class="grid2" style="align-items:center">
       <div class="card r" style="justify-items:center"><div class="mx"><span><i>G</i> =</span><div class="bm" id="gMat"></div></div><p class="small">Azul: identidad (el dato se copia). Verde: <span class="m"><i>A</i></span> (los 3 bits de control).</p></div>
@@ -156,7 +158,8 @@
 
 <section class="slide alt e4 dense" id="subgrupo" data-title="E4 · 9 Matriz H y código de grupo">
   <div class="in">
-    <div class="head"><p class="eyebrow r">9 · Matriz H y código de grupo · capa 1</p><h2 class="words">El código es el núcleo de un homomorfismo.</h2>
+    <div class="head"><p class="eyebrow r">9 · Matriz H y código de grupo · capa 1</p><h2 class="words">C = ker f, con f(w) = w · H.</h2>
+    <p class="say r">«ce es el núcleo de efe, con efe de w igual a w por hache»</p>
     <p class="lead r" style="max-width:70ch">Las 16 palabras código: <b class="cI">4 bits de dato</b> más <b class="cA">3 bits de control</b>. Al tocar una palabra se ve de qué filas de <span class="m"><i>G</i></span> sale; al tocar otra, se suman y el resultado también es válido.</p></div>
     <div class="cw cw8 r" id="cwList"></div>
     <div class="hsub">
@@ -166,14 +169,15 @@
         <li><span class="m"><i>f</i>(<i>w</i>) = <i>w</i> · <i>H</i></span> es un <b>homomorfismo</b> de ℤ<sub>2</sub><sup>7</sup> en ℤ<sub>2</sub><sup>3</sup>, y C = ker <i>f</i>. El núcleo es un <b>subgrupo</b>: la suma de dos válidas es válida.</li>
         <li>Las 7 filas de H son <b>no nulas y distintas</b>, así que <span class="m"><i>d</i><sub>min</sub> = 3</span> (pesos 0, 3, 4, 7): <b>corrige 1</b> o detecta 2.</li>
         <li>Es el <b>bit de paridad</b> de la clase, con tres controles en vez de uno.</li>
-      </ul></div>
+      </ul><p class="say">«ge por hache es A XOR A, igual a cero»</p></div>
     </div>
   </div>
 </section>
 
 <section class="slide inv e4 dense" id="lagrange" data-title="E4 · 10 Clases laterales y Lagrange">
   <div class="in">
-    <div class="head"><p class="eyebrow r">10 · Clases laterales y Lagrange · capa 1</p><h2 class="words">128 palabras, 8 clases.</h2></div>
+    <div class="head"><p class="eyebrow r">10 · Clases laterales y Lagrange · capa 1</p><h2 class="words">|ℤ₂⁷| / |C| = 128 / 16 = 8.</h2>
+    <p class="say r">«el orden de zeta dos a la siete sobre el orden de ce: ciento veintiocho sobre dieciséis, ocho clases»</p></div>
     <div class="lggrid">
       <ol class="lgsteps r">
         <li>Al leer puede llegar cualquiera de las <b>2<sup>7</sup> = 128</b> palabras de 7 bits.</li>
@@ -184,13 +188,14 @@
       </ol>
       <div class="r"><div class="lg" id="lgGrid" role="group" aria-label="Las 8 clases laterales"></div><p class="lgtxt" id="lgTxt"></p></div>
     </div>
-    <div class="note warn r"><b>Conclusión: código perfecto.</b> La <b>cota de Hamming</b> <span class="m">2<sup><i>r</i></sup> ≥ <i>m</i> + <i>r</i> + 1</span> pide <span class="m"><i>r</i> = 3</span>: 8 síndromes para “sin error” y 7 bits. Lagrange da 8 clases (<span class="m">16 · 8 = 128</span>). No sobra ningún síndrome: con 2 errores corrige hacia otra palabra, la <b>decodificación errónea silenciosa</b>, que detecta ℤ<sub>11</sub>.</div>
+    <div class="note warn r"><b>Conclusión: código perfecto.</b> La <b>cota de Hamming</b> <span class="m">2<sup><i>r</i></sup> ≥ <i>m</i> + <i>r</i> + 1</span> pide <span class="m"><i>r</i> = 3</span>: 8 síndromes para “sin error” y 7 bits. Lagrange da 8 clases (<span class="m">16 · 8 = 128</span>). No sobra ningún síndrome: con 2 errores corrige hacia otra palabra, la <b>decodificación errónea silenciosa</b>, que detecta ℤ<sub>11</sub>.<p class="say">«dos a la erre, mayor o igual que eme más erre más uno»</p></div>
   </div>
 </section>
 
 <section class="slide alt e4 dense" id="sindrome2" data-title="E4 · 11 Síndrome y decodificación">
   <div class="in">
-    <div class="head"><p class="eyebrow r">11 · Síndrome y decodificación · capa 1</p><h2 class="words">El síndrome indica el bit a corregir.</h2></div>
+    <div class="head"><p class="eyebrow r">11 · Síndrome y decodificación · capa 1</p><h2 class="words">s = w · H = e · H.</h2>
+    <p class="say r">«ese es igual a w por hache, igual a e por hache»</p></div>
     <div class="syngrid">
       <div class="card r">
         <ol class="steps4">
@@ -211,7 +216,8 @@
 
 <section class="slide e4 dense" id="entrelazado" data-title="E4 · 12 Entrelazado">
   <div class="in">
-    <div class="head"><p class="eyebrow r">12 · Entrelazado · capa 2</p><h2 class="words">Cada palabra en una columna.</h2></div>
+    <div class="head"><p class="eyebrow r">12 · Entrelazado · capa 2</p><h2 class="words">Palabra i → columna i.</h2>
+    <p class="say r">«la palabra i va en la columna i; la fila j junta el bit j de todas»</p></div>
     <div class="ilv ilv3 r">
       <div><span class="k">1 · El problema</span>Un rayón es una <b>ráfaga</b>: daña bits <b>vecinos</b>, en la misma fila. Si cada dígito ocupa una fila, pierde <b class="bad">sus 7 bits</b>, y Hamming solo corrige <b>1</b>.</div>
       <div><span class="k">2 · Definición</span><b>Entrelazar</b> es escribir cada palabra <b>en vertical</b>, en su propia columna. No agrega bits: solo cambia <b>el orden</b> en que se escriben.</div>
@@ -232,7 +238,8 @@
 
 <section class="slide alt e4 dense" id="mod11b" data-title="E4 · 13 Dígito verificador en ℤ11">
   <div class="in">
-    <div class="head"><p class="eyebrow r">13 · Dígito verificador en ℤ<sub>11</sub> · capa 3</p><h2 class="words">Detecta toda sustitución y toda transposición.</h2></div>
+    <div class="head"><p class="eyebrow r">13 · Dígito verificador en ℤ<sub>11</sub> · capa 3</p><h2 class="words">Σ wᵢ · dᵢ ≡ 0 (mod 11).</h2>
+    <p class="say r">«la suma de peso por dígito es congruente con cero, módulo once»</p></div>
     <div class="grid2 v11">
       <div class="card proof r">
         <span class="k">Definición</span>
